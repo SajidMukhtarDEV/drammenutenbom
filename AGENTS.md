@@ -1,0 +1,34 @@
+# AGENTS.md - Drammen Uten Bom
+
+Dette dokumentet definerer formål, bakgrunnsfakta, politiske posisjoner og teknologistack for landingssiden Drammen Uten Bom.
+
+## 1. Prosjektformål
+* Folkeopplysnings- og mobiliseringsside mot innføring av bompenger i Drammen kommune.
+* Dokumentere at flertallet i kommunestyret 23. september 2025 vedtok å utrede bomring i Buskerudbyen (Konsept 4) til tross for klare valgløfter i 2023.
+* Tydeliggjøre at **kommunevalget i 2027** fungerer som en **folkeavstemning** før den endelige politiske beslutningen i **2028**.
+* Vise de faktiske bomkostnadene gjennom en 3-konsept kalkulator: **Konsept 4 (Alternativ 3A)**, **Arbeiderpartiets forslag (maks 300 kr/mnd)** og **Nei til bompenger (0 kr)** i en by med 13,6 % barnefattigdom (2 461 barn) og kommunale vann- og avløpsgebyrer over 23 127 kr/år.
+* **Partiplassering i kalkulatoren:**
+  * **Konsept 4 (Alternativ 3A):** Høyre, MDG, SV, Venstre (foreløpig for brukerfinansiering).
+  * **Maks 300 kr/mnd:** Arbeiderpartiet (Ap).
+  * **Nei til bompenger (0 kr):** Partiet Sentrum, FrP, Rødt, INP, DNI, Pensjonistpartiet.
+  * **Uavklart:** Senterpartiet, KrF.
+
+## 2. Nøkkeldata og fakta
+* **De 3 konseptene i kalkulatoren (12 måneder/år):**
+  * **Konsept 4 – Alternativ 3A (Buskerudbyen):** 14 kr (elbil) / 20 kr (fossilbil) med AutoPASS-brikke, maks 60 passeringer/mnd = **10 080 kr** (elbil) / **14 400 kr** (fossilbil) per bil i året (−6,6 % trafikk). Uten brikke: 25 kr uten månedstak.
+  * **Arbeiderpartiets forslag (maks 300 kr/mnd per bil):** Maks **3 600 kr/år** per bil med brikke (når taket etter 15 fossil- / 22 elbilpasseringer; effektivt 5 kr/passering ved 60/mnd og 0 kr i marginalkostnad resten av måneden). Gir kun ca. **−1,5 % til −2,5 %** trafikkreduksjon (lavere enn selv 1A på −2,8 %) og **når IKKE nullvekstmålet**.
+  * **Nei til bompenger (Belønningsavtale):** **0 kr** på alle passeringer – finansiert gjennom statlig belønningsavtale på **499,6 millioner kroner** (2026–2029) helt uten bomring og byråkrati.
+* **23. september 2025:** Flertallet i Drammen kommunestyre stemte for ny bompengeutredning.
+* **Sluttbehandling i 2028:** Bekreftet av kommunedirektøren. Valget høsten 2027 avgjør utfallet.
+* **Vann- og avløpsgebyrer:** Passert **23 127 kr/år** i Drammen.
+* **Sosiale forskjeller:** **13,6 % barnefattigdom (2 461 barn)** og inntektsgap på nær 50 prosentpoeng mellom **Fjell (287 700 kr)** og **Toppenhaug (479 500 kr)**.
+* **Byråkrati & elbil-paradoks:** 6,66 % driftskostnader/tap og 4,34 % lånerente i Vegfinans AS (2024); 31,78 % elbilandel i Drammen og 84–91 % av nybiler i pendlerkommunene rundt.
+* **Politisk løfte:** **Partiet Sentrum** står på et ufravikelig nei til bompenger i Drammen.
+* **Berørte kommunedeler:** Mjøndalen, Steinberg, Krokstadelva, Solbergelva, Svelvik og Konnerud.
+* **Statlig finansiering uten bom:** Ny statlig belønningsavtale (juli 2026) sikret **499,6 millioner kroner** (2026–2029) helt uten bomring.
+* **Kilder:** Buskerudbyen («Byutvikling i fellesskap»), Drammen kommunes saksdokumenter, SSB/Bufdir levekårsanalyser, Vegfinans AS årsregnskap og Samferdselsdepartementet.
+
+## 3. Teknologistack
+* **HTML5:** Semantisk og tilgjengelig struktur.
+* **Tailwind CSS:** Rask mobil-først styling med sterke aksjonsfarger (dyp marineblå `#0b192c`, varselrød `#e11d48`, smaragdgrønn `#10b981`).
+* **JavaScript:** Interaktiv Konsept 4 (3A/3B) bompengekalkulator og delings-/e-postverktøy.
