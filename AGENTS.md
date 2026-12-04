@@ -17,10 +17,10 @@ Dette dokumentet definerer formål, bakgrunnsfakta, politiske posisjoner og tekn
   * **Konsept 4 (samlet ramme 11,15 mrd. kr):** **7,4 mrd. kr (66,4 %)** i bompenger fra bilistene (beregnet med 3A, til investeringer jf. veglova § 27) + **3,75 mrd. kr (33,6 %)** fra staten (til kollektivdrift og billettpriser).
   * **Lokal egenandel i tillegg:** Statens hovedregel er **inntil 20 % lokal egenandel** på kommunalt/fylkeskommunalt veinett – tas verken fra statens 3,75 mrd. eller bompengene, men over ordinære skattefinansierte budsjetter (det samme gjelder sosiale kompensasjonsordninger som Skien-modellen på 2 160 kr/år).
   * **Sammenligning Konsept 1–4 (15 år):** Konsept 1 (1,9 mrd. stat / 0 kr bom), Konsept 2 (0 kr / 0 kr, −80 mill./år busskutt), Konsept 3 (1,9 mrd. / 0 kr, usikkerhet mot staten), Konsept 4 (3,75 mrd. stat / 7,4 mrd. bom + lokal egenandel).
-* **De 3 konseptene i kalkulatoren (12 måneder/år):**
-  * **Konsept 4 – Alternativ 3A (Buskerudbyen):** 14 kr (elbil) / 20 kr (fossilbil) med AutoPASS-brikke, maks 60 passeringer/mnd = **10 080 kr** (elbil) / **14 400 kr** (fossilbil) per bil i året (−6,6 % trafikk). Uten brikke: 25 kr uten månedstak.
-  * **Arbeiderpartiets forslag (maks 300 kr/mnd per bil):** Maks **3 600 kr/år** per bil med brikke (når taket etter 15 fossil- / 22 elbilpasseringer; effektivt 5 kr/passering ved 60/mnd og 0 kr i marginalkostnad resten av måneden). Gir kun ca. **−1,5 % til −2,5 %** trafikkreduksjon (lavere enn selv 1A på −2,8 %) og **når IKKE nullvekstmålet**.
-  * **Nei til bompenger (Belønningsavtale):** **0 kr** på alle passeringer – finansiert gjennom statlig belønningsavtale på **499,6 millioner kroner** (2026–2029) helt uten bomring og byråkrati.
+* **De 3 konseptene i kalkulatoren (12 mnd/år og 15-årsavtale 2030–2045 i dagens kroneverdi):**
+  * **Konsept 4 – Alternativ 3A (15-årsavtale, 2030–2045):** 14 kr (elbil) / 20 kr (fossilbil) med AutoPASS-brikke, maks 60 passeringer/mnd = **10 080 kr/år (151 200 kr over 15 år)** for elbil og **14 400 kr/år (216 000 kr over 15 år)** for fossilbil (−6,6 % trafikk).
+  * **Arbeiderpartiets forslag (5 kr/passering, maks 60/mnd = 300 kr/mnd per bil):** **3 600 kr/år (54 000 kr over 15 år)** per bil. 5 kr er lavere enn laveste utredede alternativ 1A (5,60/8 kr ga −2,8 %). Fordi hovedregelen fra staten er å oppnå nullvekstmålet (i tillegg til kravet om å utrede et forslag med bompenger), gir dette verken byvekstavtale eller belønningsmidler.
+  * **Nei til bompenger (0 kr):** **0 kr** på alle passeringer – gjeldende statlig belønningsavtale er en **4-årsavtale (2026–2029)** på **499,6 millioner kroner** uten bomring.
 * **23. september 2025:** Flertallet i Drammen kommunestyre stemte for ny bompengeutredning.
 * **Sluttbehandling i 2028:** Bekreftet av kommunedirektøren. Valget høsten 2027 avgjør utfallet.
 * **Vann- og avløpsgebyrer:** Passert **23 127 kr/år** i Drammen.
