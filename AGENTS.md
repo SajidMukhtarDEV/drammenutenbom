@@ -21,8 +21,13 @@ Dette dokumentet definerer formål, bakgrunnsfakta, politiske posisjoner og tekn
   * **Konsept 4 – Alternativ 3A (15-årsavtale, 2030–2045):** 14 kr (elbil) / 20 kr (fossilbil) med AutoPASS-brikke, maks 60 passeringer/mnd = **10 080 kr/år (151 200 kr over 15 år)** for elbil og **14 400 kr/år (216 000 kr over 15 år)** for fossilbil (−6,6 % trafikk).
   * **Arbeiderpartiets forslag (5 kr/passering, maks 60/mnd = 300 kr/mnd per bil):** **3 600 kr/år (54 000 kr over 15 år)** per bil. 5 kr er lavere enn laveste utredede alternativ 1A (5,60/8 kr ga −2,8 %). Fordi hovedregelen fra staten er å oppnå nullvekstmålet (i tillegg til kravet om å utrede et forslag med bompenger), gir dette verken byvekstavtale eller belønningsmidler.
   * **Nei til bompenger (0 kr):** **0 kr** på alle passeringer – gjeldende statlig belønningsavtale er en **4-årsavtale (2026–2029)** på **499,6 millioner kroner** uten bomring.
-* **23. september 2025:** Flertallet i Drammen kommunestyre stemte for ny bompengeutredning.
-* **Sluttbehandling i 2028:** Bekreftet av kommunedirektøren. Valget høsten 2027 avgjør utfallet.
+* **Offisiell fremdriftsplan & 5 formelle stopp-punkter («Byutvikling i fellesskap», 12. oktober 2026):**
+  * Mars–oktober 2025: Behovsanalyse (mars) og utredningsprogram (Drammen kommunestyre 23. september 2025).
+  * Juli 2026: 4-årig belønningsavtale (499,6 mill. kr, 2026–2029, uten bom); 12. oktober 2026: Utredningspresentasjon lagt frem.
+  * **Stopp-punkt 1 (Nyåret 2027):** Beslutning om høring (merket «mulig stopp-punkt»), fulgt av høring og medvirkning vinter/vår 2027.
+  * **Stopp-punkt 2 (Tidlig 2028):** Endelig lokalpolitisk konseptvalg etter kommune- og fylkestingsvalget høsten 2027.
+  * Videre ved Konsept 4: Bompengeutredning (2–3 år), forhandlinger med staten (1–1,5 år), **Stopp-punkt 3 (lokalt prinsippvedtak)**, **Stopp-punkt 4 (endelig lokalpolitisk godkjenning)** og **Stopp-punkt 5 (vedtak i Stortinget + godkjenning i Samferdselsdepartementet/regjeringen)**.
+  * Tidligst oppstart: **2030–2031** (15-årsavtale frem til **2045–2046**).
 * **Vann- og avløpsgebyrer:** Passert **23 127 kr/år** i Drammen.
 * **Sosiale forskjeller:** **13,6 % barnefattigdom (2 461 barn)** og inntektsgap på nær 50 prosentpoeng mellom **Fjell (287 700 kr)** og **Toppenhaug (479 500 kr)**.
 * **Byråkrati & elbil-paradoks:** 6,66 % driftskostnader/tap og 4,34 % lånerente i Vegfinans AS (2024); 31,78 % elbilandel i Drammen og 84–91 % av nybiler i pendlerkommunene rundt.
