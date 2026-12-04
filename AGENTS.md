@@ -3,10 +3,9 @@
 Dette dokumentet definerer formål, bakgrunnsfakta, politiske posisjoner og teknologistack for landingssiden Drammen Uten Bom.
 
 ## 1. Prosjektformål
-* Folkeopplysnings- og mobiliseringsside mot innføring av bompenger i Drammen kommune.
-* Dokumentere at flertallet i kommunestyret 23. september 2025 vedtok å utrede bomring i Buskerudbyen (Konsept 4) til tross for klare valgløfter i 2023.
-* Tydeliggjøre at **kommunevalget i 2027** fungerer som en **folkeavstemning** før den endelige politiske beslutningen i **2028**.
-* Vise de faktiske bomkostnadene gjennom en 3-konsept kalkulator: **Konsept 4 (Alternativ 3A)**, **Arbeiderpartiets forslag (maks 300 kr/mnd)** og **Nei til bompenger (0 kr)** i en by med 13,6 % barnefattigdom (2 461 barn) og kommunale vann- og avløpsgebyrer over 23 127 kr/år.
+* Ren, faktabasert og etterprøvbar informasjonsside om bompenger i Drammen og Buskerudbyen – uten polemikk, slagord eller udokumenterte påstander.
+* Siden er tydelig merket som **støttet av / laget med hjelp fra Partiet Sentrum Drammen**, med åpen invitasjon til å ta kontakt for faktasjekk og korrigering dersom noe ikke stemmer.
+* Vise offentlige tall fra Buskerudbyens utredning **«Byutvikling i fellesskap»** (12. oktober 2026), *veglova § 27*, SSB/Bufdir, Drammen kommune, Vegfinans AS og Samferdselsdepartementet, samt en interaktiv 3-konsept kalkulator (**Konsept 4 / 3A**, **Arbeiderpartiets forslag på maks 300 kr/mnd** og **Nei til bompenger / 0 kr**).
 * **Partiplassering i kalkulatoren:**
   * **Konsept 4 (Alternativ 3A):** Høyre, MDG, SV, Venstre (foreløpig for brukerfinansiering).
   * **Maks 300 kr/mnd:** Arbeiderpartiet (Ap).
