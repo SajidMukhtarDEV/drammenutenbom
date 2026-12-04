@@ -4,37 +4,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Partiet Sentrum Drammen støtter faktasiden Drammen Uten Bom. Les gruppeleder Sajid Mukhtars standpunkt mot bompenger i Drammen.">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="nb_NO">
+    <meta property="og:title" content="Partiet Sentrum Drammen | Standpunkt mot bompenger i Drammen">
+    <meta property="og:description" content="Les gruppeleder Sajid Mukhtars uttalelse om hvorfor Partiet Sentrum sier nei til bompenger i Drammen.">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none';">
     <title>Partiet Sentrum Drammen støtter Drammen Uten Bom | Ufravikelig løfte mot bomring</title>
+    <!-- Grunnleggende fallback-CSS dersom Tailwind CDN skulle være utilgjengelig -->
+    <style>
+        body { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; color: #1e293b; background: #f8fafc; line-height: 1.6; }
+        img { max-width: 100%; height: auto; }
+    </style>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            navy: '#0b192c',
-                            dark: '#1e293b',
-                            red: '#e11d48',
-                            redHover: '#be123c',
-                            amber: '#f59e0b',
-                            blue: '#1e40af',
-                            sentrum: '#15803d', // Partiet Sentrums grønnfarge
-                            sentrumHover: '#166534',
-                            lightBg: '#f8fafc',
+        if (window.tailwind) {
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            brand: {
+                                navy: '#0b192c',
+                                dark: '#1e293b',
+                                red: '#e11d48',
+                                redHover: '#be123c',
+                                amber: '#f59e0b',
+                                blue: '#1e40af',
+                                sentrum: '#15803d',
+                                sentrumHover: '#166534',
+                                lightBg: '#f8fafc',
+                            }
+                        },
+                        fontFamily: {
+                            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
                         }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
                     }
                 }
-            }
+            };
         }
     </script>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-sentrum selection:text-white">
@@ -67,11 +81,11 @@
                 <a href="index.html#kalkulator" class="hidden sm:inline-block text-xs font-bold text-slate-600 hover:text-brand-navy">
                     Kalkulator
                 </a>
-                <a href="index.html#demokrati" class="hidden sm:inline-block text-xs font-bold text-slate-600 hover:text-brand-navy">
-                    Valget 2027 & Partiene
+                <a href="index.html#tidsplan" class="hidden sm:inline-block text-xs font-bold text-slate-600 hover:text-brand-navy">
+                    Tidslinje &amp; 5 stopp-punkter
                 </a>
-                <a href="index.html#aksjon" class="px-4 py-2 rounded-lg bg-brand-red hover:bg-brand-redHover text-white text-xs font-bold shadow-md transition-all">
-                    Delta i høringen
+                <a href="index.html#faktaboks" class="px-4 py-2 rounded-lg bg-brand-navy hover:bg-slate-800 text-white text-xs font-bold shadow-md transition-all">
+                    Se 15-årsregnskapet
                 </a>
             </div>
         </div>
@@ -111,8 +125,10 @@
 
             <!-- Stort bilde av Sajid Mukhtar i kommunestyresalen -->
             <div class="relative bg-slate-900">
-                <img src="images/Sajid gruppeleder.JPG" 
-                     alt="Sajid Mukhtar i Drammen kommunestyresal" 
+                <img src="images/sajid-gruppeleder-web.jpg"
+                     width="1280" height="853"
+                     decoding="async"
+                     alt="Sajid Mukhtar i Drammen kommunestyresal"
                      class="w-full max-h-[500px] object-cover object-center">
                 <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950/90 to-transparent p-4 sm:p-6 text-white">
                     <p class="text-xs sm:text-sm font-medium">
@@ -181,8 +197,10 @@
 
                 <!-- Forfatterkort -->
                 <div class="pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center gap-6">
-                    <img src="images/Sajid gruppeleder.JPG" 
-                         alt="Sajid Mukhtar" 
+                    <img src="images/sajid-gruppeleder-web.jpg"
+                         width="96" height="96"
+                         loading="lazy" decoding="async"
+                         alt="Sajid Mukhtar"
                          class="w-24 h-24 rounded-full object-cover object-top border-4 border-emerald-500 shadow-md shrink-0">
                     <div class="space-y-1 text-center sm:text-left">
                         <div class="text-lg font-bold text-slate-900">Sajid Mukhtar</div>
@@ -198,12 +216,12 @@
             <!-- Handlingsboks nederst i artikkelen -->
             <div class="p-8 bg-slate-900 text-white flex flex-col sm:flex-row items-center justify-between gap-6">
                 <div class="space-y-1 text-center sm:text-left">
-                    <h3 class="text-xl font-bold">Støtt kampen mot bomring i Drammen</h3>
-                    <p class="text-xs text-slate-400">Gjør din stemme hørt og krev at valgløftene holdes!</p>
+                    <h3 class="text-xl font-bold">Utforsk tallene og tidslinjen</h3>
+                    <p class="text-xs text-slate-400">Alle offentlige tall, 3-konsept kalkulator og alle 5 stopp-punkter samlet på forsiden.</p>
                 </div>
                 <div class="flex flex-wrap gap-3">
-                    <a href="index.html#aksjon" class="px-6 py-3 rounded-xl bg-brand-red hover:bg-brand-redHover font-bold text-xs uppercase tracking-wider transition-all shadow-lg">
-                        Send din protest i høringen &rarr;
+                    <a href="index.html#kalkulator" class="px-6 py-3 rounded-xl bg-brand-red hover:bg-brand-redHover font-bold text-xs uppercase tracking-wider transition-all shadow-lg">
+                        Test bompengekalkulatoren &rarr;
                     </a>
                     <a href="index.html" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 font-bold text-xs uppercase tracking-wider transition-all">
                         Til forsiden
@@ -224,8 +242,9 @@
             </div>
             <div class="flex flex-wrap justify-center gap-6 text-slate-300 font-semibold">
                 <a href="index.html#kalkulator" class="hover:text-white">Kalkulator</a>
-                <a href="index.html#demokrati" class="hover:text-white">Kommunevalget 2027</a>
-                <a href="index.html#aksjon" class="hover:text-white">Skriv under oppropet</a>
+                <a href="index.html#faktaboks" class="hover:text-white">15-årsregnskapet</a>
+                <a href="index.html#tidsplan" class="hover:text-white">Tidslinje &amp; stopp-punkter</a>
+                <a href="index.html#kilder" class="hover:text-white">Kilder</a>
             </div>
         </div>
         <div class="max-w-6xl mx-auto text-center mt-8 pt-8 border-t border-slate-800 text-slate-500">

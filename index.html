@@ -4,29 +4,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Etterprøvbare fakta om bompenger i Drammen og Buskerudbyen: interaktiv 3-konsept kalkulator, 15-årsregnskapet (11,15 mrd. kr) og offisiell tidslinje med alle 5 stopp-punkter. Støttet av Partiet Sentrum Drammen.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="nb_NO">
+    <meta property="og:title" content="Drammen Uten Bom | Etterprøvbare fakta om bompenger i Drammen">
+    <meta property="og:description" content="Sammenlign Konsept 4 (3A), Aps 300-kronersforslag og Nei til bom (0 kr), se 15-årsregnskapet på 11,15 mrd. kr og alle 5 formelle stopp-punkter.">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none';">
     <title>Drammen Uten Bom | Etterprøvbare fakta om bompenger i Drammen</title>
+    <!-- Grunnleggende fallback-CSS dersom Tailwind CDN skulle være utilgjengelig -->
+    <style>
+        body { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; color: #1e293b; background: #f8fafc; line-height: 1.5; }
+        table { border-collapse: collapse; width: 100%; }
+        button { cursor: pointer; }
+    </style>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            navy: '#0b192c',
-                            dark: '#1e293b',
-                            red: '#e11d48',
-                            redHover: '#be123c',
-                            amber: '#f59e0b',
-                            blue: '#1e40af',
-                            lightBg: '#f8fafc',
+        if (window.tailwind) {
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            brand: {
+                                navy: '#0b192c',
+                                dark: '#1e293b',
+                                red: '#e11d48',
+                                redHover: '#be123c',
+                                amber: '#f59e0b',
+                                blue: '#1e40af',
+                                lightBg: '#f8fafc',
+                            }
+                        },
+                        fontFamily: {
+                            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
                         }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
                     }
                 }
-            }
+            };
         }
     </script>
     <!-- Google Fonts -->
@@ -153,7 +168,7 @@
                     <div>
                         <label class="block text-sm font-bold text-slate-800 mb-2">1. Velg konsept å teste:</label>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                            <button type="button" class="model-btn active text-left p-3.5 rounded-xl border-2 border-brand-red bg-rose-50 text-brand-navy transition-all flex flex-col justify-between" data-model="3A">
+                            <button type="button" aria-pressed="true" class="model-btn active text-left p-3.5 rounded-xl border-2 border-brand-red bg-rose-50 text-brand-navy transition-all flex flex-col justify-between" data-model="3A">
                                 <div>
                                     <span class="font-black text-xs sm:text-sm text-brand-red block">Konsept 4 (3A)</span>
                                     <span class="inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded bg-white text-slate-700 border border-rose-200">15 år (2030–2045) &middot; −6,6 %</span>
@@ -165,7 +180,7 @@
                                 </div>
                             </button>
 
-                            <button type="button" class="model-btn text-left p-3.5 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-amber-400 transition-all flex flex-col justify-between" data-model="AP300">
+                            <button type="button" aria-pressed="false" class="model-btn text-left p-3.5 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-amber-400 transition-all flex flex-col justify-between" data-model="AP300">
                                 <div>
                                     <span class="font-black text-xs sm:text-sm text-slate-900 block">Ap: Maks 300 kr</span>
                                     <span class="inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300">Under −2,8 % &middot; Når ikke mål</span>
@@ -177,7 +192,7 @@
                                 </div>
                             </button>
 
-                            <button type="button" class="model-btn text-left p-3.5 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-emerald-400 transition-all flex flex-col justify-between" data-model="NEI">
+                            <button type="button" aria-pressed="false" class="model-btn text-left p-3.5 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-emerald-400 transition-all flex flex-col justify-between" data-model="NEI">
                                 <div>
                                     <span class="font-black text-xs sm:text-sm text-emerald-800 block">Nei til bom</span>
                                     <span class="inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-300">0 kr &middot; 4-årsavtale</span>
@@ -200,16 +215,16 @@
                         <div>
                             <label class="block text-sm font-bold text-slate-800 mb-2">2. Antall biler i husstanden:</label>
                             <div class="grid grid-cols-2 gap-2">
-                                <button type="button" class="car-btn active py-2.5 px-3 rounded-lg font-bold text-xs sm:text-sm border-2 border-brand-red bg-rose-50 text-brand-red transition-all" data-cars="1">1 bil</button>
-                                <button type="button" class="car-btn py-2.5 px-3 rounded-lg font-bold text-xs sm:text-sm border-2 border-slate-200 bg-white text-slate-700 hover:border-slate-300 transition-all" data-cars="2">2 biler</button>
+                                <button type="button" aria-pressed="true" class="car-btn active py-2.5 px-3 rounded-lg font-bold text-xs sm:text-sm border-2 border-brand-red bg-rose-50 text-brand-red transition-all" data-cars="1">1 bil</button>
+                                <button type="button" aria-pressed="false" class="car-btn py-2.5 px-3 rounded-lg font-bold text-xs sm:text-sm border-2 border-slate-200 bg-white text-slate-700 hover:border-slate-300 transition-all" data-cars="2">2 biler</button>
                             </div>
                         </div>
 
                         <div>
                             <label class="block text-sm font-bold text-slate-800 mb-2">3. Drivstoff:</label>
                             <div class="grid grid-cols-2 gap-2">
-                                <button type="button" class="fuel-btn active py-2.5 px-3 rounded-lg font-bold text-xs sm:text-sm border-2 border-brand-red bg-rose-50 text-brand-red transition-all" data-fuel="fossil">Bensin / Diesel</button>
-                                <button type="button" class="fuel-btn py-2.5 px-3 rounded-lg font-bold text-xs sm:text-sm border-2 border-slate-200 bg-white text-slate-700 hover:border-slate-300 transition-all" data-fuel="ev">Elbil</button>
+                                <button type="button" aria-pressed="true" class="fuel-btn active py-2.5 px-3 rounded-lg font-bold text-xs sm:text-sm border-2 border-brand-red bg-rose-50 text-brand-red transition-all" data-fuel="fossil">Bensin / Diesel</button>
+                                <button type="button" aria-pressed="false" class="fuel-btn py-2.5 px-3 rounded-lg font-bold text-xs sm:text-sm border-2 border-slate-200 bg-white text-slate-700 hover:border-slate-300 transition-all" data-fuel="ev">Elbil</button>
                             </div>
                         </div>
                     </div>
@@ -222,7 +237,7 @@
                         </div>
                         <input id="passages-slider" type="range" min="1" max="5" value="3" step="1"
                                class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-red">
-                        <div class="flex justify-between text-xs text-slate-400 mt-1">
+                        <div class="flex justify-between text-xs text-slate-600 font-medium mt-1">
                             <span>1 passering</span>
                             <span>2 (tur-retur)</span>
                             <span>3 (60/mnd – tak)</span>
@@ -246,7 +261,7 @@
                 </div>
 
                 <!-- Resultatboks -->
-                <div class="lg:col-span-5 bg-slate-900 text-white p-6 sm:p-8 rounded-xl flex flex-col justify-between border border-slate-800">
+                <div aria-live="polite" class="lg:col-span-5 bg-slate-900 text-white p-6 sm:p-8 rounded-xl flex flex-col justify-between border border-slate-800">
                     <div class="space-y-4">
                         <div class="flex items-center justify-between gap-2">
                             <span id="active-model-badge" class="text-[11px] uppercase tracking-widest text-rose-400 font-extrabold">Konsept 4 &middot; Alternativ 3A</span>
@@ -261,10 +276,10 @@
                         <!-- Veksleknapp: 1 år (standard) eller 15 år (2030–2045) -->
                         <div class="pt-3 border-t border-slate-800 space-y-2.5">
                             <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-800/90 border border-slate-700">
-                                <button type="button" class="period-btn active py-2 px-3 rounded-lg text-xs font-extrabold bg-white text-brand-navy shadow-sm transition-all" data-period="1">
+                                <button type="button" aria-pressed="true" class="period-btn active py-2 px-3 rounded-lg text-xs font-extrabold bg-white text-brand-navy shadow-sm transition-all" data-period="1">
                                     1 år
                                 </button>
-                                <button type="button" class="period-btn py-2 px-3 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition-all" data-period="15">
+                                <button type="button" aria-pressed="false" class="period-btn py-2 px-3 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition-all" data-period="15">
                                     Regn ut 15 år (2030–2045)
                                 </button>
                             </div>
@@ -719,6 +734,31 @@
             return { rate, rawPassagesPerMonth, billedPassagesPerCar, hitCap, monthlyCost, annualCost, total15Years };
         }
 
+        // Trygg DOM-hjelper (ingen innerHTML)
+        function setGoalBox(titleText, titleClass, bodyText) {
+            goalBoxEl.replaceChildren();
+            const titleEl = document.createElement('div');
+            titleEl.className = titleClass;
+            titleEl.textContent = titleText;
+            const bodyEl = document.createElement('p');
+            bodyEl.textContent = bodyText;
+            goalBoxEl.appendChild(titleEl);
+            goalBoxEl.appendChild(bodyEl);
+        }
+
+        function setEquivalentText(parts) {
+            equivalentEl.replaceChildren();
+            parts.forEach(part => {
+                if (part.bold) {
+                    const strong = document.createElement('strong');
+                    strong.textContent = part.text;
+                    equivalentEl.appendChild(strong);
+                } else {
+                    equivalentEl.appendChild(document.createTextNode(part.text));
+                }
+            });
+        }
+
         function updateCalculation() {
             const ref3A = calcWithCap(baseRates3A[fuelType]);
             const is15 = (activePeriod === 15);
@@ -752,16 +792,27 @@
                 capNoticeEl.className = 'text-xs text-emerald-400 font-semibold mt-1 block';
 
                 goalBoxEl.className = 'p-3.5 bg-rose-950/50 rounded-lg text-xs text-rose-100 border border-rose-500/40 leading-relaxed space-y-1';
-                goalBoxEl.innerHTML = `
-                    <div class="font-bold text-white">Trafikknedgang: −6,6 % · Avtalelengde: 15 år (2030–2045)</div>
-                    <p>Alternativ 3A er lagt til grunn i Konsept 4 for å oppfylle statens hovedregel om nullvekstmål og tilleggskravet om å utrede bompenger.</p>
-                `;
+                setGoalBox(
+                    'Trafikknedgang: −6,6 % · Avtalelengde: 15 år (2030–2045)',
+                    'font-bold text-white',
+                    'Alternativ 3A er lagt til grunn i Konsept 4 for å oppfylle statens hovedregel om nullvekstmål og tilleggskravet om å utrede bompenger.'
+                );
 
                 if (is15) {
-                    equivalentEl.innerHTML = `Over hele 15-årsperioden (2030–2045) kommer <strong>${ref3A.total15Years.toLocaleString('no-NO')} kr</strong> i bompenger på toppen av kommunale vann- og avløpsgebyrer (23 127 kr/år).`;
+                    setEquivalentText([
+                        { text: 'Over hele 15-årsperioden (2030–2045) kommer ' },
+                        { text: `${ref3A.total15Years.toLocaleString('no-NO')} kr`, bold: true },
+                        { text: ' i bompenger på toppen av kommunale vann- og avløpsgebyrer (23 127 kr/år).' }
+                    ]);
                 } else {
                     const totalWithVar = ref3A.annualCost + 23127;
-                    equivalentEl.innerHTML = `Sammen med Drammens kommunale vann- og avløpsgebyrer (<strong>23 127 kr/år</strong>) utgjør årlige gebyrer og bompenger totalt <strong>${totalWithVar.toLocaleString('no-NO')} kr i året</strong>.`;
+                    setEquivalentText([
+                        { text: 'Sammen med Drammens kommunale vann- og avløpsgebyrer (' },
+                        { text: '23 127 kr/år', bold: true },
+                        { text: ') utgjør årlige gebyrer og bompenger totalt ' },
+                        { text: `${totalWithVar.toLocaleString('no-NO')} kr i året`, bold: true },
+                        { text: '.' }
+                    ]);
                 }
 
             } else if (activeModel === 'AP300') {
@@ -790,16 +841,27 @@
                 capNoticeEl.className = 'text-xs text-amber-300 font-semibold mt-1 block';
 
                 goalBoxEl.className = 'p-3.5 bg-amber-950/60 rounded-lg text-xs text-amber-100 border border-amber-500/50 leading-relaxed space-y-1.5';
-                goalBoxEl.innerHTML = `
-                    <div class="font-bold text-amber-300">Trafikknedgang under −2,8 % – gir verken byvekstavtale eller belønningsmidler</div>
-                    <p>Hovedregelen fra staten er at byområdet <strong>må oppnå nullvekstmålet</strong>, i tillegg til kravet om å utrede et forslag med bompenger. Med 5 kr/passering (lavere enn laveste utredede alternativ 1A: 5,60/8 kr som ga <strong>−2,8 %</strong>, mot <strong>−6,6 %</strong> i 3A) nås ikke nullvekstmålet.</p>
-                `;
+                setGoalBox(
+                    'Trafikknedgang under −2,8 % – gir verken byvekstavtale eller belønningsmidler',
+                    'font-bold text-amber-300',
+                    'Hovedregelen fra staten er at byområdet må oppnå nullvekstmålet, i tillegg til kravet om å utrede et forslag med bompenger. Med 5 kr/passering (lavere enn laveste utredede alternativ 1A: 5,60/8 kr som ga −2,8 %, mot −6,6 % i 3A) nås ikke nullvekstmålet.'
+                );
 
                 if (is15) {
-                    equivalentEl.innerHTML = `Over 15 år utgjør dette <strong>${ap.total15Years.toLocaleString('no-NO')} kr</strong> i bompenger på toppen av kommunale vann- og avløpsgebyrer (23 127 kr/år).`;
+                    setEquivalentText([
+                        { text: 'Over 15 år utgjør dette ' },
+                        { text: `${ap.total15Years.toLocaleString('no-NO')} kr`, bold: true },
+                        { text: ' i bompenger på toppen av kommunale vann- og avløpsgebyrer (23 127 kr/år).' }
+                    ]);
                 } else {
                     const totalWithVar = ap.annualCost + 23127;
-                    equivalentEl.innerHTML = `Sammen med Drammens kommunale vann- og avløpsgebyrer (<strong>23 127 kr/år</strong>) utgjør årlige gebyrer og bompenger totalt <strong>${totalWithVar.toLocaleString('no-NO')} kr i året</strong>.`;
+                    setEquivalentText([
+                        { text: 'Sammen med Drammens kommunale vann- og avløpsgebyrer (' },
+                        { text: '23 127 kr/år', bold: true },
+                        { text: ') utgjør årlige gebyrer og bompenger totalt ' },
+                        { text: `${totalWithVar.toLocaleString('no-NO')} kr i året`, bold: true },
+                        { text: '.' }
+                    ]);
                 }
 
             } else {
@@ -825,12 +887,16 @@
                 const savedAmount = is15 ? ref3A.total15Years : ref3A.annualCost;
                 const savedSuffix = is15 ? 'over 15 år (2030–2045)' : 'per år';
                 goalBoxEl.className = 'p-3.5 bg-emerald-950/60 rounded-lg text-xs text-emerald-100 border border-emerald-500/50 leading-relaxed space-y-1.5';
-                goalBoxEl.innerHTML = `
-                    <div class="font-bold text-emerald-300">Besparelse mot Konsept 4 (3A): ${savedAmount.toLocaleString('no-NO')} kr ${savedSuffix}</div>
-                    <p>Alle passeringer koster <strong>0 kr</strong>. Gjeldende statlig belønningsavtale har en lengde på <strong>4 år (2026–2029)</strong> og gir <strong>499,6 mill. kr</strong> uten bompenger.</p>
-                `;
+                setGoalBox(
+                    `Besparelse mot Konsept 4 (3A): ${savedAmount.toLocaleString('no-NO')} kr ${savedSuffix}`,
+                    'font-bold text-emerald-300',
+                    'Alle passeringer koster 0 kr. Gjeldende statlig belønningsavtale har en lengde på 4 år (2026–2029) og gir 499,6 mill. kr uten bompenger.'
+                );
 
-                equivalentEl.innerHTML = `<strong>0 kr i bompenger.</strong> Kun ordinære kommunale vann- og avløpsgebyrer (23 127 kr/år).`;
+                setEquivalentText([
+                    { text: '0 kr i bompenger. ', bold: true },
+                    { text: 'Kun ordinære kommunale vann- og avløpsgebyrer (23 127 kr/år).' }
+                ]);
             }
         }
 
@@ -840,9 +906,11 @@
                 document.querySelectorAll('.period-btn').forEach(b => {
                     b.classList.remove('bg-white', 'text-brand-navy', 'font-extrabold', 'shadow-sm');
                     b.classList.add('text-slate-300', 'font-bold');
+                    b.setAttribute('aria-pressed', 'false');
                 });
                 btn.classList.add('bg-white', 'text-brand-navy', 'font-extrabold', 'shadow-sm');
                 btn.classList.remove('text-slate-300', 'font-bold');
+                btn.setAttribute('aria-pressed', 'true');
                 activePeriod = parseInt(btn.getAttribute('data-period'), 10);
                 updateCalculation();
             });
@@ -852,8 +920,10 @@
             document.querySelectorAll('.model-btn').forEach(b => {
                 b.classList.remove('border-brand-red', 'bg-rose-50', 'border-amber-500', 'bg-amber-50', 'border-emerald-600', 'bg-emerald-50', 'text-brand-navy');
                 b.classList.add('border-slate-200', 'bg-white', 'text-slate-700');
+                b.setAttribute('aria-pressed', 'false');
             });
             activeBtn.classList.remove('border-slate-200', 'bg-white', 'text-slate-700');
+            activeBtn.setAttribute('aria-pressed', 'true');
             if (model === '3A') {
                 activeBtn.classList.add('border-brand-red', 'bg-rose-50', 'text-brand-navy');
             } else if (model === 'AP300') {
@@ -867,9 +937,11 @@
             document.querySelectorAll(selector).forEach(b => {
                 b.classList.remove('border-brand-red', 'bg-rose-50', 'text-brand-red');
                 b.classList.add('border-slate-200', 'bg-white', 'text-slate-700');
+                b.setAttribute('aria-pressed', 'false');
             });
             activeBtn.classList.add('border-brand-red', 'bg-rose-50', 'text-brand-red');
             activeBtn.classList.remove('border-slate-200', 'bg-white', 'text-slate-700');
+            activeBtn.setAttribute('aria-pressed', 'true');
         }
 
         document.querySelectorAll('.model-btn').forEach(btn => {
@@ -904,16 +976,41 @@
 
         updateCalculation();
 
+        // Trygg kopiering med fallback dersom Clipboard API ikke er tilgjengelig (f.eks. file://)
         const copyBtn = document.getElementById('copy-link-btn');
         const copyText = document.getElementById('copy-text');
+        function showCopyStatus(msg) {
+            copyText.textContent = msg;
+            setTimeout(() => {
+                copyText.textContent = 'Kopier lenke';
+            }, 3000);
+        }
         copyBtn.addEventListener('click', () => {
-            navigator.clipboard.writeText(window.location.href).then(() => {
-                copyText.textContent = 'Lenke kopiert ✓';
-                setTimeout(() => {
-                    copyText.textContent = 'Kopier lenke';
-                }, 3000);
-            });
+            const url = window.location.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url)
+                    .then(() => showCopyStatus('Lenke kopiert ✓'))
+                    .catch(() => fallbackCopy(url));
+            } else {
+                fallbackCopy(url);
+            }
         });
+        function fallbackCopy(text) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                const ok = document.execCommand('copy');
+                document.body.removeChild(ta);
+                showCopyStatus(ok ? 'Lenke kopiert ✓' : 'Kopier fra adressefeltet');
+            } catch (err) {
+                showCopyStatus('Kopier fra adressefeltet');
+            }
+        }
     </script>
 </body>
 
