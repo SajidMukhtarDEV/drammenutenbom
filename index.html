@@ -104,8 +104,8 @@
             <!-- 4 verifiserte faktakort -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2 max-w-5xl mx-auto text-left">
                 <div class="bg-slate-800/80 border border-slate-700 p-4 rounded-xl backdrop-blur-sm">
-                    <span class="text-rose-400 font-black text-xl sm:text-2xl block">216 000 kr / bil</span>
-                    <span class="text-xs text-slate-300 font-medium">Over 15 år (2030–2045) i Konsept 4 (3A): 14 400 kr/år fossil · 151 200 kr (10 080 kr/år) elbil.</span>
+                    <span class="text-rose-400 font-black text-xl sm:text-2xl block">14 400 kr / år</span>
+                    <span class="text-xs text-slate-300 font-medium">Maks per fossilbil i Konsept 4 (3A) – 216 000 kr over 15 år (2030–2045). Elbil: 10 080 kr/år.</span>
                 </div>
                 <div class="bg-slate-800/80 border border-slate-700 p-4 rounded-xl backdrop-blur-sm">
                     <span class="text-amber-300 font-black text-xl sm:text-2xl block">7,4 mrd. vs. 3,75 mrd.</span>
@@ -253,25 +253,28 @@
                             <span id="active-rate-badge" class="text-[11px] bg-slate-800 text-slate-200 px-2.5 py-1 rounded-full border border-slate-700 font-bold">20 kr / passering</span>
                         </div>
 
-                        <div class="grid grid-cols-2 gap-3 pt-1">
-                            <div>
-                                <span class="text-[11px] text-slate-400 block">Per måned:</span>
-                                <div id="cost-month" class="text-xl sm:text-2xl font-black text-rose-400">1 200 kr / mnd</div>
-                            </div>
-                            <div>
-                                <span class="text-[11px] text-slate-400 block">Per år (12 mnd):</span>
-                                <div id="cost-year" class="text-xl sm:text-2xl font-black text-white">14 400 kr / år</div>
-                            </div>
+                        <div>
+                            <span class="text-xs text-slate-400">Kostnad per måned:</span>
+                            <div id="cost-month" class="text-2xl sm:text-3xl font-black text-rose-400">1 200 kr / mnd</div>
                         </div>
 
-                        <!-- 15-årsregnestykke (2030–2045) -->
-                        <div class="pt-3 border-t border-slate-800 space-y-1">
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="text-xs text-slate-300 font-semibold">Samlet over 15 år (2030–2045):</span>
-                                <span id="agreement-length" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-200 border border-slate-700">15-årsavtale</span>
+                        <!-- Veksleknapp: 1 år (standard) eller 15 år (2030–2045) -->
+                        <div class="pt-3 border-t border-slate-800 space-y-2.5">
+                            <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-800/90 border border-slate-700">
+                                <button type="button" class="period-btn active py-2 px-3 rounded-lg text-xs font-extrabold bg-white text-brand-navy shadow-sm transition-all" data-period="1">
+                                    1 år
+                                </button>
+                                <button type="button" class="period-btn py-2 px-3 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition-all" data-period="15">
+                                    Regn ut 15 år (2030–2045)
+                                </button>
                             </div>
-                            <div id="cost-15years" class="text-4xl sm:text-5xl font-black text-white">216 000 kr</div>
-                            <span id="cap-notice" class="text-xs text-emerald-400 font-semibold mt-1 block">Maks 60 betalte passeringer/mnd per bil (i dagens kroneverdi, uten prisstigning)</span>
+
+                            <div class="flex items-center justify-between gap-2 pt-1">
+                                <span id="cost-main-label" class="text-xs text-slate-400">Beregnet bomutgift for 1 år (12 mnd):</span>
+                                <span id="agreement-length" class="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-950 text-rose-200 border border-rose-500/40 shrink-0">15-årsavtale</span>
+                            </div>
+                            <div id="cost-main" class="text-4xl sm:text-5xl font-black text-white">14 400 kr</div>
+                            <span id="cap-notice" class="text-xs text-emerald-400 font-semibold mt-1 block">Maks 60 betalte passeringer/mnd per bil (med AutoPASS-brikke)</span>
                         </div>
 
                         <!-- Trafikk & Statens vilkår -->
@@ -612,6 +615,7 @@
     <!-- JavaScript for 3-konsept Kalkulator og Kopier lenke -->
     <script>
         let activeModel = '3A';   // '3A', 'AP300', 'NEI'
+        let activePeriod = 1;     // 1 år (standard) eller 15 år (2030–2045)
         let carsCount = 1;        // 1 eller 2
         let fuelType = 'fossil';  // 'fossil' eller 'ev'
         let passagesPerDay = 3;   // 1–5 betalte passeringer per bil per hverdag
@@ -627,8 +631,8 @@
         const modelBadgeEl = document.getElementById('active-model-badge');
         const rateBadgeEl = document.getElementById('active-rate-badge');
         const costMonthEl = document.getElementById('cost-month');
-        const costYearEl = document.getElementById('cost-year');
-        const cost15YearsEl = document.getElementById('cost-15years');
+        const costMainLabelEl = document.getElementById('cost-main-label');
+        const costMainEl = document.getElementById('cost-main');
         const agreementLengthEl = document.getElementById('agreement-length');
         const capNoticeEl = document.getElementById('cap-notice');
         const goalBoxEl = document.getElementById('goal-box');
@@ -648,6 +652,11 @@
 
         function updateCalculation() {
             const ref3A = calcWithCap(baseRates3A[fuelType]);
+            const is15 = (activePeriod === 15);
+
+            costMainLabelEl.textContent = is15
+                ? 'Samlet over 15 år (2030–2045):'
+                : 'Beregnet bomutgift for 1 år (12 mnd):';
 
             if (activeModel === '3A') {
                 modelBadgeEl.textContent = 'Konsept 4 · Alternativ 3A';
@@ -655,18 +664,22 @@
                 rateBadgeEl.textContent = `${ref3A.rate} kr / passering`;
 
                 costMonthEl.textContent = `${ref3A.monthlyCost.toLocaleString('no-NO')} kr / mnd`;
-                costMonthEl.className = 'text-xl sm:text-2xl font-black text-rose-400';
-                costYearEl.textContent = `${ref3A.annualCost.toLocaleString('no-NO')} kr / år`;
-                costYearEl.className = 'text-xl sm:text-2xl font-black text-white';
+                costMonthEl.className = 'text-2xl sm:text-3xl font-black text-rose-400';
 
                 agreementLengthEl.textContent = '15-årsavtale (2030–2045)';
-                agreementLengthEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-rose-950 text-rose-200 border border-rose-500/40';
-                cost15YearsEl.textContent = `${ref3A.total15Years.toLocaleString('no-NO')} kr`;
-                cost15YearsEl.className = 'text-4xl sm:text-5xl font-black text-white';
+                agreementLengthEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-rose-950 text-rose-200 border border-rose-500/40 shrink-0';
 
-                capNoticeEl.textContent = ref3A.hitCap
-                    ? 'Maks 60 betalte passeringer/mnd per bil (i dagens kroneverdi, uten prisstigning)'
-                    : `${ref3A.billedPassagesPerCar} betalte passeringer/mnd per bil (i dagens kroneverdi, uten prisstigning)`;
+                const displayTotal = is15 ? ref3A.total15Years : ref3A.annualCost;
+                costMainEl.textContent = `${displayTotal.toLocaleString('no-NO')} kr`;
+                costMainEl.className = 'text-4xl sm:text-5xl font-black text-white';
+
+                if (is15) {
+                    capNoticeEl.textContent = `${ref3A.annualCost.toLocaleString('no-NO')} kr/år × 15 år (i dagens kroneverdi, uten prisstigning)`;
+                } else {
+                    capNoticeEl.textContent = ref3A.hitCap
+                        ? 'Maks 60 betalte passeringer/mnd per bil (med AutoPASS-brikke)'
+                        : `${ref3A.billedPassagesPerCar} betalte passeringer/mnd per bil (med AutoPASS-brikke)`;
+                }
                 capNoticeEl.className = 'text-xs text-emerald-400 font-semibold mt-1 block';
 
                 goalBoxEl.className = 'p-3.5 bg-rose-950/50 rounded-lg text-xs text-rose-100 border border-rose-500/40 leading-relaxed space-y-1';
@@ -675,8 +688,12 @@
                     <p>Alternativ 3A er lagt til grunn i Konsept 4 for å oppfylle statens hovedregel om nullvekstmål og tilleggskravet om å utrede bompenger.</p>
                 `;
 
-                const totalWithVar = ref3A.annualCost + 23127;
-                equivalentEl.innerHTML = `Sammen med Drammens kommunale vann- og avløpsgebyrer (<strong>23 127 kr/år</strong>) utgjør årlige gebyrer og bompenger totalt <strong>${totalWithVar.toLocaleString('no-NO')} kr i året</strong>.`;
+                if (is15) {
+                    equivalentEl.innerHTML = `Over hele 15-årsperioden (2030–2045) kommer <strong>${ref3A.total15Years.toLocaleString('no-NO')} kr</strong> i bompenger på toppen av kommunale vann- og avløpsgebyrer (23 127 kr/år).`;
+                } else {
+                    const totalWithVar = ref3A.annualCost + 23127;
+                    equivalentEl.innerHTML = `Sammen med Drammens kommunale vann- og avløpsgebyrer (<strong>23 127 kr/år</strong>) utgjør årlige gebyrer og bompenger totalt <strong>${totalWithVar.toLocaleString('no-NO')} kr i året</strong>.`;
+                }
 
             } else if (activeModel === 'AP300') {
                 const ap = calcWithCap(apRatePerPassage);
@@ -685,18 +702,22 @@
                 rateBadgeEl.textContent = '5 kr / pass (maks 300/mnd)';
 
                 costMonthEl.textContent = `${ap.monthlyCost.toLocaleString('no-NO')} kr / mnd`;
-                costMonthEl.className = 'text-xl sm:text-2xl font-black text-amber-400';
-                costYearEl.textContent = `${ap.annualCost.toLocaleString('no-NO')} kr / år`;
-                costYearEl.className = 'text-xl sm:text-2xl font-black text-white';
+                costMonthEl.className = 'text-2xl sm:text-3xl font-black text-amber-400';
 
-                agreementLengthEl.textContent = 'Gir ikke byvekst-/belønningsavtale';
-                agreementLengthEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-amber-950 text-amber-200 border border-amber-500/50';
-                cost15YearsEl.textContent = `${ap.total15Years.toLocaleString('no-NO')} kr`;
-                cost15YearsEl.className = 'text-4xl sm:text-5xl font-black text-amber-300';
+                agreementLengthEl.textContent = 'Gir ikke statsavtale';
+                agreementLengthEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-amber-950 text-amber-200 border border-amber-500/50 shrink-0';
 
-                capNoticeEl.textContent = ap.hitCap
-                    ? '5 kr × maks 60 passeringer/mnd = 300 kr/mnd per bil (over 15 år i dagens kroneverdi)'
-                    : `5 kr × ${ap.billedPassagesPerCar} passeringer/mnd per bil (over 15 år i dagens kroneverdi)`;
+                const displayTotal = is15 ? ap.total15Years : ap.annualCost;
+                costMainEl.textContent = `${displayTotal.toLocaleString('no-NO')} kr`;
+                costMainEl.className = 'text-4xl sm:text-5xl font-black text-amber-300';
+
+                if (is15) {
+                    capNoticeEl.textContent = `${ap.annualCost.toLocaleString('no-NO')} kr/år × 15 år (i dagens kroneverdi, uten prisstigning)`;
+                } else {
+                    capNoticeEl.textContent = ap.hitCap
+                        ? '5 kr × maks 60 passeringer/mnd = 300 kr/mnd per bil'
+                        : `5 kr × ${ap.billedPassagesPerCar} passeringer/mnd per bil`;
+                }
                 capNoticeEl.className = 'text-xs text-amber-300 font-semibold mt-1 block';
 
                 goalBoxEl.className = 'p-3.5 bg-amber-950/60 rounded-lg text-xs text-amber-100 border border-amber-500/50 leading-relaxed space-y-1.5';
@@ -705,8 +726,12 @@
                     <p>Hovedregelen fra staten er at byområdet <strong>må oppnå nullvekstmålet</strong>, i tillegg til kravet om å utrede et forslag med bompenger. Med 5 kr/passering (lavere enn laveste utredede alternativ 1A: 5,60/8 kr som ga <strong>−2,8 %</strong>, mot <strong>−6,6 %</strong> i 3A) nås ikke nullvekstmålet.</p>
                 `;
 
-                const totalWithVar = ap.annualCost + 23127;
-                equivalentEl.innerHTML = `Sammen med Drammens kommunale vann- og avløpsgebyrer (<strong>23 127 kr/år</strong>) utgjør årlige gebyrer og bompenger totalt <strong>${totalWithVar.toLocaleString('no-NO')} kr i året</strong>.`;
+                if (is15) {
+                    equivalentEl.innerHTML = `Over 15 år utgjør dette <strong>${ap.total15Years.toLocaleString('no-NO')} kr</strong> i bompenger på toppen av kommunale vann- og avløpsgebyrer (23 127 kr/år).`;
+                } else {
+                    const totalWithVar = ap.annualCost + 23127;
+                    equivalentEl.innerHTML = `Sammen med Drammens kommunale vann- og avløpsgebyrer (<strong>23 127 kr/år</strong>) utgjør årlige gebyrer og bompenger totalt <strong>${totalWithVar.toLocaleString('no-NO')} kr i året</strong>.`;
+                }
 
             } else {
                 modelBadgeEl.textContent = 'Nei til bompenger · Belønningsavtale';
@@ -714,28 +739,45 @@
                 rateBadgeEl.textContent = '0 kr / passering';
 
                 costMonthEl.textContent = '0 kr / mnd';
-                costMonthEl.className = 'text-xl sm:text-2xl font-black text-emerald-400';
-                costYearEl.textContent = '0 kr / år';
-                costYearEl.className = 'text-xl sm:text-2xl font-black text-emerald-400';
+                costMonthEl.className = 'text-2xl sm:text-3xl font-black text-emerald-400';
 
-                agreementLengthEl.textContent = '4-årig belønningsavtale (2026–2029)';
-                agreementLengthEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-950 text-emerald-200 border border-emerald-500/50';
-                cost15YearsEl.textContent = '0 kr';
-                cost15YearsEl.className = 'text-4xl sm:text-5xl font-black text-emerald-400';
+                agreementLengthEl.textContent = '4-årig belønningsavtale';
+                agreementLengthEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-950 text-emerald-200 border border-emerald-500/50 shrink-0';
+
+                costMainEl.textContent = '0 kr';
+                costMainEl.className = 'text-4xl sm:text-5xl font-black text-emerald-400';
 
                 const totalMonthlyPassages = carsCount * passagesPerDay * workDaysPerMonth;
-                capNoticeEl.textContent = `Alle ${totalMonthlyPassages} passeringer/mnd koster 0 kr – også over hele perioden 2030–2045`;
+                capNoticeEl.textContent = is15
+                    ? `Alle ${totalMonthlyPassages} passeringer/mnd koster 0 kr – også over hele perioden 2030–2045`
+                    : `Alle ${totalMonthlyPassages} passeringer/mnd koster 0 kr – uansett biltype og antall biler`;
                 capNoticeEl.className = 'text-xs text-emerald-300 font-semibold mt-1 block';
 
+                const savedAmount = is15 ? ref3A.total15Years : ref3A.annualCost;
+                const savedSuffix = is15 ? 'over 15 år (2030–2045)' : 'per år';
                 goalBoxEl.className = 'p-3.5 bg-emerald-950/60 rounded-lg text-xs text-emerald-100 border border-emerald-500/50 leading-relaxed space-y-1.5';
                 goalBoxEl.innerHTML = `
-                    <div class="font-bold text-emerald-300">Besparelse mot Konsept 4 (3A): ${ref3A.annualCost.toLocaleString('no-NO')} kr/år · ${ref3A.total15Years.toLocaleString('no-NO')} kr over 15 år (2030–2045)</div>
+                    <div class="font-bold text-emerald-300">Besparelse mot Konsept 4 (3A): ${savedAmount.toLocaleString('no-NO')} kr ${savedSuffix}</div>
                     <p>Alle passeringer koster <strong>0 kr</strong>. Gjeldende statlig belønningsavtale har en lengde på <strong>4 år (2026–2029)</strong> og gir <strong>499,6 mill. kr</strong> uten bompenger.</p>
                 `;
 
                 equivalentEl.innerHTML = `<strong>0 kr i bompenger.</strong> Kun ordinære kommunale vann- og avløpsgebyrer (23 127 kr/år).`;
             }
         }
+
+        // Periode-knapper (1 år / 15 år)
+        document.querySelectorAll('.period-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.period-btn').forEach(b => {
+                    b.classList.remove('bg-white', 'text-brand-navy', 'font-extrabold', 'shadow-sm');
+                    b.classList.add('text-slate-300', 'font-bold');
+                });
+                btn.classList.add('bg-white', 'text-brand-navy', 'font-extrabold', 'shadow-sm');
+                btn.classList.remove('text-slate-300', 'font-bold');
+                activePeriod = parseInt(btn.getAttribute('data-period'), 10);
+                updateCalculation();
+            });
+        });
 
         function setActiveModelStyle(activeBtn, model) {
             document.querySelectorAll('.model-btn').forEach(b => {
