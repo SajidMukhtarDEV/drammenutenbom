@@ -62,21 +62,21 @@
 
     <!-- Hovednavigasjon -->
     <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-20 flex items-center justify-between">
-            <a href="#" class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-lg bg-brand-navy flex items-center justify-center text-white font-black text-xl shadow-sm border-2 border-brand-red">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3.5 flex items-center justify-between gap-3">
+            <a href="#" class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-brand-navy flex items-center justify-center text-white font-black text-lg sm:text-xl shadow-sm border-2 border-brand-red shrink-0">
                     !
                 </div>
-                <div>
-                    <span class="text-xl font-black tracking-tight text-brand-navy uppercase block leading-none">
+                <div class="min-w-0">
+                    <span class="text-lg sm:text-xl font-black tracking-tight text-brand-navy uppercase block leading-tight">
                         Drammen <span class="text-brand-red">Uten Bom</span>
                     </span>
-                    <span class="text-[11px] font-semibold text-slate-500 tracking-wider uppercase">Faktaside &middot; Støttet av Partiet Sentrum Drammen</span>
+                    <span class="text-[10px] sm:text-[11px] font-semibold text-slate-500 tracking-wider uppercase block leading-tight">Faktaside &middot; Støttet av Partiet Sentrum Drammen</span>
                 </div>
             </a>
 
             <!-- Desktop meny -->
-            <div class="hidden lg:flex items-center gap-5 text-xs xl:text-sm font-semibold text-slate-700">
+            <div class="hidden lg:flex items-center gap-5 text-xs xl:text-sm font-semibold text-slate-700 shrink-0">
                 <a href="#kalkulator" class="hover:text-brand-red transition-colors">Kalkulator</a>
                 <a href="#faktaboks" class="hover:text-brand-red transition-colors">15-årsregnskapet</a>
                 <a href="#nokkeltall" class="hover:text-brand-red transition-colors">Offentlige tall</a>
@@ -87,19 +87,14 @@
                     Partiet Sentrum
                 </a>
             </div>
-
-            <!-- Mobil knapp -->
-            <a href="#kalkulator" class="lg:hidden px-3.5 py-2 rounded-lg bg-brand-navy text-white text-xs font-bold">
-                Kalkulator
-            </a>
         </div>
     </nav>
 
-    <!-- Hero Seksjon: Mobil-først oversikt med 4 klikkbare knapper (2x2 på mobil) -->
-    <header class="relative bg-gradient-to-b from-brand-navy via-slate-900 to-slate-900 text-white pt-4 pb-14 sm:pt-10 sm:pb-20 px-3.5 sm:px-6 lg:px-8 overflow-hidden">
+    <!-- Hero Seksjon: Mobil-først oversikt med 4 klikkbare knapper (2x2 på mobil) og nyhetsboks -->
+    <header class="relative bg-gradient-to-b from-brand-navy via-slate-900 to-slate-900 text-white pt-4 pb-10 sm:pt-10 sm:pb-16 px-3.5 sm:px-6 lg:px-8 overflow-hidden">
         <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:24px_24px]"></div>
 
-        <div class="relative max-w-5xl mx-auto text-center space-y-3 sm:space-y-5">
+        <div class="relative max-w-5xl mx-auto text-center space-y-2.5 sm:space-y-4">
             <div class="hidden sm:inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-slate-200 text-xs font-semibold tracking-wide">
                 Offentlige fakta &middot; Støttet av Partiet Sentrum Drammen
             </div>
@@ -109,57 +104,76 @@
             </h1>
 
             <!-- 4 klikkbare knapper (2x2 på mobil, 4 på rad på desktop) -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 pt-1 max-w-5xl mx-auto text-left">
-                <a href="#kalkulator" data-select-model="3A" class="group flex flex-col justify-between bg-slate-800/95 border-2 border-rose-500 hover:border-rose-400 hover:bg-slate-800 active:scale-[0.98] p-3 sm:p-4 rounded-xl backdrop-blur-sm transition-all shadow-lg">
-                    <div class="space-y-1">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3.5 pt-0.5 max-w-5xl mx-auto text-left">
+                <a href="#kalkulator" data-select-model="3A" class="group flex flex-col justify-between bg-slate-800/95 border-2 border-rose-500 hover:border-rose-400 hover:bg-slate-800 active:scale-[0.98] p-2.5 sm:p-3.5 rounded-xl backdrop-blur-sm transition-all shadow-lg">
+                    <div class="space-y-0.5">
                         <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-rose-300 block">1. Din pris (3A)</span>
                         <span class="text-white font-black text-lg sm:text-2xl block leading-tight">14 400 kr/år</span>
                         <span class="inline-block text-[10px] sm:text-xs font-bold text-rose-200 bg-rose-950/80 border border-rose-500/40 px-1.5 py-0.5 rounded">Elbil: 10 080 kr</span>
-                        <p class="text-[11px] sm:text-xs text-slate-300 pt-0.5 leading-snug">68 % i Drammen har ikke elbil.</p>
+                        <p class="text-[11px] sm:text-xs text-slate-300 leading-tight pt-0.5">68 % i Drammen har ikke elbil.</p>
                     </div>
-                    <span class="mt-2.5 text-[11px] sm:text-xs font-extrabold text-rose-300 group-hover:text-white inline-flex items-center gap-1 transition-colors">
+                    <span class="mt-1.5 text-[11px] sm:text-xs font-extrabold text-rose-300 group-hover:text-white inline-flex items-center gap-1 transition-colors">
                         Beregn pris &rarr;
                     </span>
                 </a>
 
-                <a href="#faktaboks" class="group flex flex-col justify-between bg-slate-800/90 border-2 border-slate-700 hover:border-amber-400 hover:bg-slate-800 active:scale-[0.98] p-3 sm:p-4 rounded-xl backdrop-blur-sm transition-all shadow-md">
-                    <div class="space-y-1">
+                <a href="#faktaboks" class="group flex flex-col justify-between bg-slate-800/90 border-2 border-slate-700 hover:border-amber-400 hover:bg-slate-800 active:scale-[0.98] p-2.5 sm:p-3.5 rounded-xl backdrop-blur-sm transition-all shadow-md">
+                    <div class="space-y-0.5">
                         <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-amber-300 block">2. Hvem betaler?</span>
                         <span class="text-white font-black text-lg sm:text-2xl block leading-tight">7,4 mrd. kr</span>
-                        <p class="text-[11px] sm:text-xs text-slate-300 pt-0.5 leading-snug">66,4 % bompenger og 33,6 % stat (15 år).</p>
+                        <p class="text-[11px] sm:text-xs text-slate-300 leading-tight pt-0.5">66,4 % bompenger og 33,6 % stat (15 år).</p>
                     </div>
-                    <span class="mt-2.5 text-[11px] sm:text-xs font-extrabold text-amber-300 group-hover:text-white inline-flex items-center gap-1 transition-colors">
+                    <span class="mt-1.5 text-[11px] sm:text-xs font-extrabold text-amber-300 group-hover:text-white inline-flex items-center gap-1 transition-colors">
                         15-årsregnskap &rarr;
                     </span>
                 </a>
 
-                <a href="#tidsplan" class="group flex flex-col justify-between bg-slate-800/90 border-2 border-slate-700 hover:border-sky-400 hover:bg-slate-800 active:scale-[0.98] p-3 sm:p-4 rounded-xl backdrop-blur-sm transition-all shadow-md">
-                    <div class="space-y-1">
+                <a href="#tidsplan" class="group flex flex-col justify-between bg-slate-800/90 border-2 border-slate-700 hover:border-sky-400 hover:bg-slate-800 active:scale-[0.98] p-2.5 sm:p-3.5 rounded-xl backdrop-blur-sm transition-all shadow-md">
+                    <div class="space-y-0.5">
                         <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-sky-300 block">3. Når starter det?</span>
                         <span class="text-white font-black text-lg sm:text-2xl block leading-tight">5 stopp-punkter</span>
-                        <p class="text-[11px] sm:text-xs text-slate-300 pt-0.5 leading-snug">Vedtak i 2028. Tidligst start 2030–2031.</p>
+                        <p class="text-[11px] sm:text-xs text-slate-300 leading-tight pt-0.5">Vedtak i 2028. Tidligst start 2030–2031.</p>
                     </div>
-                    <span class="mt-2.5 text-[11px] sm:text-xs font-extrabold text-sky-300 group-hover:text-white inline-flex items-center gap-1 transition-colors">
+                    <span class="mt-1.5 text-[11px] sm:text-xs font-extrabold text-sky-300 group-hover:text-white inline-flex items-center gap-1 transition-colors">
                         Se tidslinje &rarr;
                     </span>
                 </a>
 
-                <a href="#kalkulator" data-select-model="NEI" class="group flex flex-col justify-between bg-slate-800/90 border-2 border-slate-700 hover:border-emerald-400 hover:bg-slate-800 active:scale-[0.98] p-3 sm:p-4 rounded-xl backdrop-blur-sm transition-all shadow-md">
-                    <div class="space-y-1">
+                <a href="#kalkulator" data-select-model="NEI" class="group flex flex-col justify-between bg-slate-800/90 border-2 border-slate-700 hover:border-emerald-400 hover:bg-slate-800 active:scale-[0.98] p-2.5 sm:p-3.5 rounded-xl backdrop-blur-sm transition-all shadow-md">
+                    <div class="space-y-0.5">
                         <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-emerald-300 block">4. Uten bom &amp; partier</span>
                         <span class="text-white font-black text-lg sm:text-2xl block leading-tight">0 kr i bom</span>
-                        <p class="text-[11px] sm:text-xs text-slate-300 pt-0.5 leading-snug">499,6 mill. kr (4 år) helt uten bom.</p>
+                        <p class="text-[11px] sm:text-xs text-slate-300 leading-tight pt-0.5">499,6 mill. kr (4 år) helt uten bom.</p>
                     </div>
-                    <span class="mt-2.5 text-[11px] sm:text-xs font-extrabold text-emerald-300 group-hover:text-white inline-flex items-center gap-1 transition-colors">
+                    <span class="mt-1.5 text-[11px] sm:text-xs font-extrabold text-emerald-300 group-hover:text-white inline-flex items-center gap-1 transition-colors">
                         Se partiene &rarr;
                     </span>
                 </a>
+            </div>
+
+            <!-- Nyhetsboks (full bredde, samme bredde som de 4 knappene) -->
+            <div id="nyheter" class="max-w-5xl mx-auto text-left bg-slate-800/90 border border-slate-600/80 rounded-xl p-3 sm:p-4 shadow-md space-y-1">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-rose-300">
+                        <span class="w-2 h-2 rounded-full bg-rose-500 shrink-0"></span>
+                        Siste nytt
+                    </span>
+                    <a href="#tidsplan" class="text-[11px] font-bold text-slate-300 hover:text-white transition-colors">
+                        Se prosessen &rarr;
+                    </a>
+                </div>
+                <h2 class="text-sm sm:text-base font-black text-white leading-snug">
+                    Drammen vurderer byvekstavtale med brukerfinansiering
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-300 leading-snug">
+                    Drammen har begynt å vurdere å søke om byvekstavtale med brukerfinansiering (bompenger). Saken er fortsatt til utredning – endelig politisk vedtak tas først i 2028.
+                </p>
             </div>
         </div>
     </header>
 
     <!-- Interaktiv Kalkulator: 3 konsepter -->
-    <section id="kalkulator" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto -mt-10 relative z-20">
+    <section id="kalkulator" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto -mt-5 sm:-mt-8 relative z-20">
         <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
             <div class="bg-brand-navy text-white p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
