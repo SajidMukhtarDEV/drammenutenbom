@@ -17,6 +17,9 @@
         body { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; color: #1e293b; background: #f8fafc; line-height: 1.5; }
         table { border-collapse: collapse; width: 100%; }
         button { cursor: pointer; }
+        details > summary { list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
+        details[open] .details-chevron { transform: rotate(180deg); }
     </style>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -54,9 +57,8 @@
 
     <!-- Nøktern statuslinje -->
     <div class="bg-brand-navy text-white text-[11px] sm:text-sm font-medium py-2 px-4 text-center border-b border-slate-800">
-        <div class="max-w-7xl mx-auto flex items-center justify-center gap-2 flex-wrap">
-            <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-            <span><strong>FAKTASTATUS:</strong> Bompenger i Drammen er ikke vedtatt ennå – avgjøres i 2028.</span>
+        <div class="max-w-7xl mx-auto">
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 align-middle mr-1.5"></span><strong>FAKTASTATUS:</strong> Bompenger i Drammen er ikke vedtatt ennå – avgjøres i 2028.
         </div>
     </div>
 
@@ -81,7 +83,7 @@
                 <a href="#faktaboks" class="hover:text-brand-red transition-colors">15-årsregnskapet</a>
                 <a href="#nokkeltall" class="hover:text-brand-red transition-colors">Offentlige tall</a>
                 <a href="#tidsplan" class="hover:text-brand-red transition-colors">Tidsplan</a>
-                <a href="#kilder" class="hover:text-brand-red transition-colors">Kilder</a>
+                <a href="dypdykk.html" class="hover:text-brand-red transition-colors font-bold text-brand-navy">Dypdykk &amp; kilder</a>
                 <a href="partiet-sentrum.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-300 text-xs font-bold hover:bg-emerald-100 transition-all">
                     <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                     Partiet Sentrum
@@ -170,72 +172,69 @@
     </header>
 
     <!-- Interaktiv Kalkulator: 3 konsepter -->
-    <section id="kalkulator" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto -mt-5 sm:-mt-8 relative z-20">
-        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
-            <div class="bg-brand-navy text-white p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                <div>
-                    <span class="text-emerald-400 text-xs font-bold tracking-widest uppercase">Sammenlign 3 ulike konsepter &middot; 15-årsavtale (2030–2045)</span>
-                    <h2 class="text-2xl sm:text-3xl font-black">Bompengekalkulator for Drammen</h2>
-                    <p class="text-slate-300 text-sm mt-1">Beregnet med AutoPASS-brikke, timesregel, maks 60 passeringer/mnd, 12 mnd/år og 15 års innkreving (2030–2045).</p>
-                </div>
-                <div class="px-4 py-2 bg-slate-800 rounded-lg text-xs font-semibold text-slate-200 border border-slate-700 shrink-0">
-                    3A (14/20 kr) &middot; Ap (5 kr / maks 300) &middot; Nei (0 kr)
-                </div>
+    <section id="kalkulator" class="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto -mt-5 sm:-mt-8 relative z-20">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+            <div class="bg-brand-navy text-white px-5 py-5 sm:px-8 sm:py-6 border-b border-slate-800">
+                <span class="text-emerald-400 text-[11px] font-extrabold tracking-widest uppercase block">Sammenlign 3 alternativer &middot; 2030–2045</span>
+                <h2 class="text-xl sm:text-3xl font-black tracking-tight mt-0.5">Bompengekalkulator for Drammen</h2>
+                <p class="text-slate-300 text-xs sm:text-sm mt-1">AutoPASS-brikke, timesregel, maks 60 passeringer/mnd og 12 mnd/år.</p>
             </div>
 
-            <div class="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
                 <!-- Valg og kontrollere -->
-                <div class="lg:col-span-7 space-y-6">
+                <div class="lg:col-span-7 space-y-5">
                     <!-- 1. Velg mellom de 3 konseptene -->
                     <div>
-                        <label class="block text-sm font-bold text-slate-800 mb-2">1. Velg konsept å teste:</label>
+                        <label class="block text-xs sm:text-sm font-extrabold uppercase tracking-wide text-slate-700 mb-2">1. Velg alternativ</label>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                            <button type="button" aria-pressed="true" class="model-btn active text-left p-3.5 rounded-xl border-2 border-brand-red bg-rose-50 text-brand-navy transition-all flex flex-col justify-between" data-model="3A">
-                                <div>
-                                    <span class="font-black text-xs sm:text-sm text-brand-red block">Konsept 4 (3A)</span>
-                                    <span class="inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded bg-white text-slate-700 border border-rose-200">15 år (2030–2045) &middot; −6,6 %</span>
-                                    <span class="block text-[11px] text-slate-700 mt-1.5 font-medium leading-snug">Utredningen: <strong>20 kr</strong> fossil / <strong>14 kr</strong> elbil (maks 60/mnd).</span>
+                            <button type="button" aria-pressed="true" class="model-btn active text-left p-3 sm:p-3.5 rounded-xl border-2 border-brand-red bg-rose-50 text-brand-navy transition-all flex flex-col justify-between" data-model="3A">
+                                <div class="space-y-1">
+                                    <div class="flex items-center justify-between gap-1">
+                                        <span class="font-black text-sm text-brand-red">Konsept 4 (3A)</span>
+                                    </div>
+                                    <span class="inline-block whitespace-nowrap text-[10px] font-bold px-2 py-0.5 rounded bg-white text-slate-700 border border-rose-200">15 år &middot; −6,6 % trafikk</span>
+                                    <span class="block text-xs text-slate-800 pt-0.5 font-semibold"><strong>20 kr</strong> fossil / <strong>14 kr</strong> elbil</span>
                                 </div>
-                                <div class="mt-2.5 pt-2 border-t border-rose-200/80 text-[10px] leading-snug text-slate-700">
-                                    <strong class="text-brand-red uppercase tracking-wide block">Partier:</strong>
+                                <div class="mt-2.5 pt-2 border-t border-rose-200/80 text-[11px] leading-snug text-slate-700">
+                                    <strong class="text-brand-red uppercase text-[10px] tracking-wide block">Partier:</strong>
                                     Høyre, MDG, SV, Venstre
                                 </div>
                             </button>
 
-                            <button type="button" aria-pressed="false" class="model-btn text-left p-3.5 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-amber-400 transition-all flex flex-col justify-between" data-model="AP300">
-                                <div>
-                                    <span class="font-black text-xs sm:text-sm text-slate-900 block">Ap: Maks 300 kr</span>
-                                    <span class="inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300">Under −2,8 % &middot; Når ikke mål</span>
-                                    <span class="block text-[11px] text-slate-600 mt-1.5 font-medium leading-snug"><strong>5 kr</strong>/passering, maks 60/mnd = <strong>300 kr/mnd</strong> per bil.</span>
+                            <button type="button" aria-pressed="false" class="model-btn text-left p-3 sm:p-3.5 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-amber-400 transition-all flex flex-col justify-between" data-model="AP300">
+                                <div class="space-y-1">
+                                    <span class="font-black text-sm text-slate-900 block">Ap: Maks 300 kr</span>
+                                    <span class="inline-block whitespace-nowrap text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300">Under −2,8 % &middot; Ikke mål</span>
+                                    <span class="block text-xs text-slate-700 pt-0.5 font-semibold"><strong>5 kr</strong>/pass (maks 300/mnd)</span>
                                 </div>
-                                <div class="mt-2.5 pt-2 border-t border-slate-200 text-[10px] leading-snug text-slate-700">
-                                    <strong class="text-amber-800 uppercase tracking-wide block">Parti:</strong>
+                                <div class="mt-2.5 pt-2 border-t border-slate-200 text-[11px] leading-snug text-slate-700">
+                                    <strong class="text-amber-800 uppercase text-[10px] tracking-wide block">Parti:</strong>
                                     Arbeiderpartiet (Ap)
                                 </div>
                             </button>
 
-                            <button type="button" aria-pressed="false" class="model-btn text-left p-3.5 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-emerald-400 transition-all flex flex-col justify-between" data-model="NEI">
-                                <div>
-                                    <span class="font-black text-xs sm:text-sm text-emerald-800 block">Nei til bom</span>
-                                    <span class="inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-300">0 kr &middot; 4-årsavtale</span>
-                                    <span class="block text-[11px] text-slate-600 mt-1.5 font-medium leading-snug"><strong>0 kr</strong> per passering. Belønningsavtale (2026–2029).</span>
+                            <button type="button" aria-pressed="false" class="model-btn text-left p-3 sm:p-3.5 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-emerald-400 transition-all flex flex-col justify-between" data-model="NEI">
+                                <div class="space-y-1">
+                                    <span class="font-black text-sm text-emerald-800 block">Nei til bom</span>
+                                    <span class="inline-block whitespace-nowrap text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-300">0 kr &middot; 4-årsavtale</span>
+                                    <span class="block text-xs text-slate-700 pt-0.5 font-semibold"><strong>0 kr</strong> (belønningsavtale)</span>
                                 </div>
-                                <div class="mt-2.5 pt-2 border-t border-slate-200 text-[10px] leading-snug text-slate-700">
-                                    <strong class="text-emerald-800 uppercase tracking-wide block">Partier:</strong>
+                                <div class="mt-2.5 pt-2 border-t border-slate-200 text-[11px] leading-snug text-slate-700">
+                                    <strong class="text-emerald-800 uppercase text-[10px] tracking-wide block">Partier:</strong>
                                     Partiet Sentrum, FrP, Rødt, INP, DNI, Pensjonistpartiet
                                 </div>
                             </button>
                         </div>
-                        <div class="mt-2.5 px-3 py-2 rounded-lg bg-slate-100 border border-slate-200 text-[11px] text-slate-600 flex items-center gap-2">
+                        <div class="mt-2 px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-[11px] text-slate-600 flex items-center gap-2">
                             <span class="font-bold text-slate-800">Uavklart:</span>
                             <span>Senterpartiet, KrF</span>
                         </div>
                     </div>
 
                     <!-- 2. Antall biler og 3. Drivstoff -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                         <div>
-                            <label class="block text-sm font-bold text-slate-800 mb-2">2. Antall biler i husstanden:</label>
+                            <label class="block text-xs sm:text-sm font-extrabold uppercase tracking-wide text-slate-700 mb-1.5">2. Antall biler</label>
                             <div class="grid grid-cols-2 gap-2">
                                 <button type="button" aria-pressed="true" class="car-btn active py-2.5 px-3 rounded-lg font-bold text-xs sm:text-sm border-2 border-brand-red bg-rose-50 text-brand-red transition-all" data-cars="1">1 bil</button>
                                 <button type="button" aria-pressed="false" class="car-btn py-2.5 px-3 rounded-lg font-bold text-xs sm:text-sm border-2 border-slate-200 bg-white text-slate-700 hover:border-slate-300 transition-all" data-cars="2">2 biler</button>
@@ -243,7 +242,7 @@
                         </div>
 
                         <div>
-                            <label class="block text-sm font-bold text-slate-800 mb-2">3. Drivstoff:</label>
+                            <label class="block text-xs sm:text-sm font-extrabold uppercase tracking-wide text-slate-700 mb-1.5">3. Drivstoff</label>
                             <div class="grid grid-cols-2 gap-2">
                                 <button type="button" aria-pressed="true" class="fuel-btn active py-2.5 px-3 rounded-lg font-bold text-xs sm:text-sm border-2 border-brand-red bg-rose-50 text-brand-red transition-all" data-fuel="fossil">Bensin / Diesel</button>
                                 <button type="button" aria-pressed="false" class="fuel-btn py-2.5 px-3 rounded-lg font-bold text-xs sm:text-sm border-2 border-slate-200 bg-white text-slate-700 hover:border-slate-300 transition-all" data-fuel="ev">Elbil</button>
@@ -253,41 +252,46 @@
 
                     <!-- 4. Passeringer per dag -->
                     <div>
-                        <div class="flex justify-between items-center mb-2">
-                            <label for="passages-slider" class="text-sm font-bold text-slate-800">4. Betalte passeringer per bil per hverdag:</label>
-                            <span id="passages-display" class="font-extrabold text-brand-navy bg-slate-100 px-3 py-1 rounded text-sm">3 passeringer/dag</span>
+                        <div class="flex justify-between items-center mb-1.5 gap-2">
+                            <label for="passages-slider" class="text-xs sm:text-sm font-extrabold uppercase tracking-wide text-slate-700">4. Passeringer per hverdag</label>
+                            <span id="passages-display" class="font-extrabold text-brand-navy bg-slate-100 border border-slate-200 px-2.5 py-0.5 rounded text-xs sm:text-sm whitespace-nowrap">3 passeringer/dag</span>
                         </div>
                         <input id="passages-slider" type="range" min="1" max="5" value="3" step="1"
                                class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-red">
-                        <div class="flex justify-between text-xs text-slate-600 font-medium mt-1">
-                            <span>1 passering</span>
+                        <div class="flex justify-between text-[11px] sm:text-xs text-slate-600 font-medium mt-1">
+                            <span>1</span>
                             <span>2 (tur-retur)</span>
                             <span>3 (60/mnd – tak)</span>
-                            <span>5 (hyppig)</span>
+                            <span>5</span>
                         </div>
                     </div>
 
-                    <!-- Beregningsgrunnlag og avtalelengder -->
-                    <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-600 leading-relaxed space-y-1.5">
-                        <div class="font-bold text-slate-800">Avtalelengder og beregningsgrunnlag (AutoPASS-brikke, maks 60/mnd, dagens kroneverdi)</div>
-                        <p>
-                            <strong>Konsept 4 (3A – 15-årsavtale, 2030–2045):</strong> 20 kr fossil / 14 kr elbil × maks 60 passeringer/mnd = 14 400 kr/år (<strong>216 000 kr</strong> over 15 år) for fossilbil og 10 080 kr/år (<strong>151 200 kr</strong> over 15 år) for elbil (−6,6 % trafikknedgang).
-                        </p>
-                        <p>
-                            <strong>Ap (5 kr/passering, maks 60/mnd = 300 kr/mnd):</strong> Gir 3 600 kr/år (<strong>54 000 kr</strong> over 15 år) per bil. 5 kr er lavere enn laveste utredede alternativ i Buskerudbyen (Alternativ 1A: 5,60/8,00 kr ga <strong>−2,8 %</strong>). Fordi statens hovedregel krever at byområdet <strong>oppnår nullvekstmålet</strong> (i tillegg til kravet om å utrede et forslag med bompenger), kvalifiserer dette verken til <strong>byvekstavtale</strong> eller <strong>belønningsmidler</strong>.
-                        </p>
-                        <p>
-                            <strong>Nei til bom (0 kr):</strong> Alle passeringer koster 0 kr. Gjeldende statlig belønningsavtale for Buskerudbyen har en avtalelengde på <strong>4 år (2026–2029)</strong> på 499,6 mill. kr uten bompenger.
-                        </p>
-                    </div>
+                    <!-- Sammenleggbart beregningsgrunnlag (sparer plass på mobil) -->
+                    <details class="bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-600">
+                        <summary class="px-4 py-3 font-bold text-slate-800 cursor-pointer flex items-center justify-between gap-2 select-none hover:text-brand-navy">
+                            <span>Vis beregningsgrunnlag og forutsetninger</span>
+                            <span class="details-chevron text-slate-500 transition-transform duration-200 text-sm">&#9662;</span>
+                        </summary>
+                        <div class="px-4 pb-4 pt-1 border-t border-slate-200/80 space-y-2 leading-relaxed">
+                            <p>
+                                <strong>Konsept 4 (3A – 15-årsavtale, 2030–2045):</strong> 20 kr fossil / 14 kr elbil × maks 60 passeringer/mnd = 14 400 kr/år (<strong>216 000 kr</strong> over 15 år) for fossilbil og 10 080 kr/år (<strong>151 200 kr</strong> over 15 år) for elbil (−6,6 % trafikknedgang).
+                            </p>
+                            <p>
+                                <strong>Ap (5 kr/passering, maks 60/mnd = 300 kr/mnd):</strong> Gir 3 600 kr/år (<strong>54 000 kr</strong> over 15 år) per bil. 5 kr er lavere enn laveste utredede alternativ i Buskerudbyen (Alternativ 1A: 5,60/8,00 kr ga <strong>−2,8 %</strong>). Fordi statens hovedregel krever at byområdet <strong>oppnår nullvekstmålet</strong> (i tillegg til kravet om å utrede et forslag med bompenger), kvalifiserer dette verken til <strong>byvekstavtale</strong> eller <strong>belønningsmidler</strong>.
+                            </p>
+                            <p>
+                                <strong>Nei til bom (0 kr):</strong> Alle passeringer koster 0 kr. Gjeldende statlig belønningsavtale for Buskerudbyen har en avtalelengde på <strong>4 år (2026–2029)</strong> på 499,6 mill. kr uten bompenger.
+                            </p>
+                        </div>
+                    </details>
                 </div>
 
                 <!-- Resultatboks -->
-                <div aria-live="polite" class="lg:col-span-5 bg-slate-900 text-white p-6 sm:p-8 rounded-xl flex flex-col justify-between border border-slate-800">
+                <div aria-live="polite" class="lg:col-span-5 bg-slate-900 text-white p-5 sm:p-7 rounded-xl flex flex-col justify-between border border-slate-800">
                     <div class="space-y-4">
                         <div class="flex items-center justify-between gap-2">
-                            <span id="active-model-badge" class="text-[11px] uppercase tracking-widest text-rose-400 font-extrabold">Konsept 4 &middot; Alternativ 3A</span>
-                            <span id="active-rate-badge" class="text-[11px] bg-slate-800 text-slate-200 px-2.5 py-1 rounded-full border border-slate-700 font-bold">20 kr / passering</span>
+                            <span id="active-model-badge" class="text-[11px] uppercase tracking-wider text-rose-400 font-extrabold">Konsept 4 &middot; 3A</span>
+                            <span id="active-rate-badge" class="text-[11px] bg-slate-800 text-slate-200 px-2.5 py-1 rounded-full border border-slate-700 font-bold whitespace-nowrap shrink-0">20 kr/pass</span>
                         </div>
 
                         <div>
@@ -297,18 +301,18 @@
 
                         <!-- Veksleknapp: 1 år (standard) eller 15 år (2030–2045) -->
                         <div class="pt-3 border-t border-slate-800 space-y-2.5">
-                            <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-800/90 border border-slate-700">
-                                <button type="button" aria-pressed="true" class="period-btn active py-2 px-3 rounded-lg text-xs font-extrabold bg-white text-brand-navy shadow-sm transition-all" data-period="1">
+                            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-800/90 border border-slate-700">
+                                <button type="button" aria-pressed="true" class="period-btn active py-2 px-2.5 rounded-lg text-xs font-extrabold bg-white text-brand-navy shadow-sm transition-all" data-period="1">
                                     1 år
                                 </button>
-                                <button type="button" aria-pressed="false" class="period-btn py-2 px-3 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition-all" data-period="15">
-                                    Regn ut 15 år (2030–2045)
+                                <button type="button" aria-pressed="false" class="period-btn py-2 px-2.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition-all" data-period="15">
+                                    15 år (2030–2045)
                                 </button>
                             </div>
 
                             <div class="flex items-center justify-between gap-2 pt-1">
                                 <span id="cost-main-label" class="text-xs text-slate-400">Beregnet bomutgift for 1 år (12 mnd):</span>
-                                <span id="agreement-length" class="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-950 text-rose-200 border border-rose-500/40 shrink-0">15-årsavtale</span>
+                                <span id="agreement-length" class="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-950 text-rose-200 border border-rose-500/40 shrink-0 whitespace-nowrap">15-årsavtale</span>
                             </div>
                             <div id="cost-main" class="text-4xl sm:text-5xl font-black text-white">14 400 kr</div>
                             <span id="cap-notice" class="text-xs text-emerald-400 font-semibold mt-1 block">Maks 60 betalte passeringer/mnd per bil (med AutoPASS-brikke)</span>
@@ -320,14 +324,14 @@
                             <p>Alternativ 3A er brukt som beregningsgrunnlag i Konsept 4 for å oppfylle statens hovedregel om nullvekstmål og tilleggskravet om å utrede bompenger.</p>
                         </div>
 
-                        <div id="equivalent-text" class="p-3.5 bg-slate-800/90 rounded-lg text-xs text-slate-300 border border-slate-700 leading-relaxed">
+                        <div id="equivalent-text" class="p-3 bg-slate-800/90 rounded-lg text-xs text-slate-300 border border-slate-700 leading-relaxed">
                             Tilsvarer <strong>216 000 kr</strong> over en hel 15-årsperiode (2030–2045) i dagens kroneverdi, uten prisstigning.
                         </div>
                     </div>
 
-                    <div class="pt-5 mt-5 border-t border-slate-800">
-                        <a href="#faktaboks" class="w-full block py-3 px-4 bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 text-center font-bold text-xs sm:text-sm rounded-lg transition-all">
-                            Se hele 15-årsregnskapet fra Buskerudbyen &darr;
+                    <div class="pt-4 mt-4 border-t border-slate-800">
+                        <a href="#faktaboks" class="w-full block py-2.5 px-4 bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 text-center font-bold text-xs sm:text-sm rounded-lg transition-all">
+                            Se hele 15-årsregnskapet (11,15 mrd.) &darr;
                         </a>
                     </div>
                 </div>
@@ -336,105 +340,183 @@
     </section>
 
     <!-- Offentlig Faktaboks: 15-årsrammen i Buskerudbyen (Konsept 1–4) -->
-    <section id="faktaboks" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-        <div class="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden">
-            <div class="bg-slate-900 text-white p-6 sm:p-10 space-y-3 border-b border-slate-800">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-slate-200 text-[11px] font-bold uppercase tracking-wider">
-                    Offentlige tall &middot; Politisk råd i Buskerudbyen (12. oktober 2026)
-                </div>
-                <h2 class="text-2xl sm:text-4xl font-black tracking-tight">
+    <section id="faktaboks" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden">
+            <div class="bg-slate-900 text-white p-5 sm:p-8 space-y-2.5 border-b border-slate-800">
+                <span class="text-rose-400 text-[11px] font-extrabold uppercase tracking-widest block">
+                    Buskerudbyen &middot; Politisk råd 12. oktober 2026
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-black tracking-tight leading-tight">
                     15-årsregnskapet (2030–2045): Hvem betaler de 11,15 milliardene?
                 </h2>
-                <p class="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed">
-                    I utredningspresentasjonen <em>«Byutvikling i fellesskap»</em> er de økonomiske rammene for <strong>Konsept 4 (bypakke og byvekstavtale med bompenger)</strong> beregnet over en <strong>15-årsperiode</strong>. Med mulig oppstart i <strong>2030</strong> innebærer en 15-årsavtale bompenger i Drammen frem til <strong>2045</strong>.
+                <p class="text-slate-300 text-xs sm:text-sm max-w-3xl leading-relaxed">
+                    De økonomiske rammene for <strong>Konsept 4 (bypakke med bompenger)</strong> er beregnet over <strong>15 år</strong>. Med mulig oppstart i 2030 betyr det bompenger i Drammen frem til 2045.
                 </p>
             </div>
 
-            <div class="p-6 sm:p-10 space-y-10">
-                <!-- 1. Visuell fordeling av 11,15 mrd. kr -->
-                <div class="space-y-4">
-                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-                        <h3 class="text-lg sm:text-xl font-black text-brand-navy">1. Fordelingen i Konsept 4 (11,15 mrd. kr over 15 år)</h3>
-                        <span class="text-xs font-semibold text-slate-500">Beregnet med takstalternativ 3A (14 kr elbil / 20 kr fossil m/brikke)</span>
+            <div class="p-5 sm:p-8 space-y-8">
+                <!-- 1. Avis-infografikk: Fordeling av 11,15 mrd. kr -->
+                <div class="space-y-3.5">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-1">
+                        <h3 class="text-base sm:text-lg font-black text-brand-navy">1. Slik deles regningen i Konsept 4</h3>
+                        <span class="text-[11px] sm:text-xs font-semibold text-slate-500">Takstalternativ 3A (14 kr elbil / 20 kr fossil m/brikke)</span>
                     </div>
 
-                    <div class="w-full h-11 rounded-xl overflow-hidden flex font-extrabold text-xs sm:text-sm shadow-inner border border-slate-200">
-                        <div class="bg-brand-red text-white flex items-center justify-center px-2" style="width: 66.4%;">
-                            Bilistene: 66,4 % (7,4 mrd.)
+                    <!-- Visuell fordelingsstolpe med tydelig nøkkel for både mobil og PC -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold gap-2 flex-wrap">
+                            <span class="inline-flex items-center gap-1.5 text-brand-red">
+                                <span class="w-2.5 h-2.5 rounded-sm bg-brand-red shrink-0"></span>
+                                Bilistene: 7,4 mrd. kr (66,4 %)
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-brand-navy">
+                                <span class="w-2.5 h-2.5 rounded-sm bg-brand-navy shrink-0"></span>
+                                Staten: 3,75 mrd. kr (33,6 %)
+                            </span>
                         </div>
-                        <div class="bg-brand-navy text-white flex items-center justify-center px-2" style="width: 33.6%;">
-                            Staten: 33,6 % (3,75 mrd.)
+                        <div class="w-full h-10 sm:h-11 rounded-xl overflow-hidden flex font-black text-xs sm:text-sm shadow-inner border border-slate-200">
+                            <div class="bg-brand-red text-white flex items-center justify-center px-2" style="width: 66.4%;">
+                                66,4 %
+                            </div>
+                            <div class="bg-brand-navy text-white flex items-center justify-center px-2" style="width: 33.6%;">
+                                33,6 %
+                            </div>
                         </div>
                     </div>
 
                     <!-- 3 separate potter -->
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-                        <div class="p-5 rounded-2xl bg-rose-50 border border-rose-200 space-y-2">
-                            <span class="text-[11px] font-black uppercase tracking-wider text-brand-red block">Pott 1 &middot; Bompenger (66,4 %)</span>
-                            <div class="text-3xl font-black text-slate-900">7,4 mrd. kr</div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 pt-1">
+                        <div class="p-4 sm:p-5 rounded-xl bg-rose-50/70 border border-rose-200 border-t-4 border-t-brand-red space-y-1.5">
+                            <span class="text-[10px] font-black uppercase tracking-wider text-brand-red block">Pott 1 &middot; Bompenger (66,4 %)</span>
+                            <div class="text-2xl sm:text-3xl font-black text-slate-900">7,4 mrd. kr</div>
                             <p class="text-xs text-slate-700 leading-relaxed">
-                                Antatt inntektspotensial fra bilistene over 15 år. Etter <strong>veglova § 27</strong> kan bompenger ikke brukes til ordinær drift og vedlikehold av veier, og forutsettes i Konsept 4 brukt til <strong>investeringer i infrastruktur</strong> (veier, bruer, kollektivfelt, sykkelveier og knutepunkter).
+                                Fra bilistene over 15 år. Etter <strong>veglova § 27</strong> kan bompenger ikke brukes til vanlig veivedlikehold – kun <strong>nye investeringer</strong> (veier, bruer, kollektivfelt, sykkelveier).
                             </p>
                         </div>
 
-                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                            <span class="text-[11px] font-black uppercase tracking-wider text-brand-navy block">Pott 2 &middot; Staten (33,6 %)</span>
-                            <div class="text-3xl font-black text-slate-900">3,75 mrd. kr</div>
+                        <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 border-t-4 border-t-brand-navy space-y-1.5">
+                            <span class="text-[10px] font-black uppercase tracking-wider text-brand-navy block">Pott 2 &middot; Staten (33,6 %)</span>
+                            <div class="text-2xl sm:text-3xl font-black text-slate-900">3,75 mrd. kr</div>
                             <p class="text-xs text-slate-700 leading-relaxed">
-                                Antatt statlig bidrag over 15 år (ca. en dobling fra 1,9 mrd. kr i dagens belønningsmodell). Forutsettes i all hovedsak brukt til <strong>drift av kollektivtilbudet</strong>, ekstra bussavganger og lavere billettpriser.
+                                Statlig bidrag over 15 år (ca. dobling fra 1,9 mrd. i dagens modell). Brukes hovedsakelig til <strong>kollektivdrift</strong>, flere bussavganger og billigere billetter.
                             </p>
                         </div>
 
-                        <div class="p-5 rounded-2xl bg-amber-50 border-2 border-amber-300 space-y-2">
-                            <span class="text-[11px] font-black uppercase tracking-wider text-amber-800 block">Pott 3 &middot; I tillegg over budsjettene</span>
-                            <div class="text-3xl font-black text-slate-900">Inntil 20 %</div>
+                        <div class="p-4 sm:p-5 rounded-xl bg-amber-50/80 border border-amber-300 border-t-4 border-t-amber-500 space-y-1.5">
+                            <span class="text-[10px] font-black uppercase tracking-wider text-amber-800 block">Pott 3 &middot; Over kommunebudsjettet</span>
+                            <div class="text-2xl sm:text-3xl font-black text-slate-900">Inntil 20 %</div>
                             <p class="text-xs text-slate-800 leading-relaxed">
-                                Hovedregelen fra staten er <strong>20 % lokal egenandel</strong> på investeringer på <strong>kommunalt og fylkeskommunalt veinett</strong> (enkelte byer har forhandlet 15 %). Denne tas <strong>verken</strong> fra statens 3,75 mrd. eller bompengene, men over ordinære budsjetter i kommunen og fylkeskommunen. Det samme gjelder eventuelle sosiale kompensasjonsordninger (som Skien-modellen på 2 160 kr/år).
+                                Statens hovedregel krever <strong>20 % lokal egenandel</strong> på kommunalt og fylkeskommunalt veinett (enkelte byer 15 %). Tas over vanlige budsjetter – det samme gjelder eventuell sosial kompensasjon (som Skien: 2 160 kr/år).
                             </p>
                         </div>
                     </div>
 
-                    <div class="p-4 rounded-xl bg-slate-900 text-slate-100 text-xs sm:text-sm leading-relaxed">
-                        <strong>Oppsummert finansiering for innbyggerne:</strong> I Konsept 4 finansierer innbyggerne ordningen gjennom to spor – direkte som trafikanter via bomstasjonene (<strong>7,4 mrd. kr</strong>) og indirekte som skattebetalere gjennom kommunens og fylkeskommunens lokale egenandel (inntil <strong>20 %</strong> på lokale veiprosjekter).
+                    <div class="p-3.5 sm:p-4 rounded-xl bg-slate-900 text-slate-100 text-xs sm:text-sm leading-relaxed border-l-4 border-brand-red">
+                        <strong>Dobbelt finansiert av innbyggerne:</strong> I Konsept 4 betaler innbyggerne både som trafikanter i bomstasjonene (<strong>7,4 mrd. kr</strong>) og som skattebetalere gjennom inntil <strong>20 % lokal egenandel</strong> på lokale veiprosjekter.
                     </div>
                 </div>
 
-                <!-- 2. Sammenligning av alle 4 konsepter over 15 år -->
-                <div class="space-y-4">
-                    <h3 class="text-lg sm:text-xl font-black text-brand-navy">2. Sammenligning av Konsept 1–4 over 15 år</h3>
-                    <div class="overflow-x-auto rounded-2xl border border-slate-200">
-                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <!-- 2. Sammenligning av Konsept 1–4 (kort på mobil, tabell på PC) -->
+                <div class="space-y-3.5">
+                    <h3 class="text-base sm:text-lg font-black text-brand-navy">2. Alle 4 konsepter sammenlignet (15 år)</h3>
+
+                    <!-- Mobilvisning: 4 vertikale kort (ingen sidelengs scrolling) -->
+                    <div class="grid grid-cols-1 gap-2.5 md:hidden">
+                        <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200 space-y-1.5">
+                            <div class="text-sm font-black text-slate-900">Konsept 1: Fortsatt belønningsavtale</div>
+                            <div class="grid grid-cols-2 gap-2 text-xs pt-0.5">
+                                <div class="bg-white/90 px-2.5 py-1.5 rounded-lg border border-emerald-200/80">
+                                    <span class="text-[10px] text-slate-500 uppercase font-bold block">Staten (15 år)</span>
+                                    <span class="font-black text-emerald-700">1,9 mrd. kr</span>
+                                </div>
+                                <div class="bg-white/90 px-2.5 py-1.5 rounded-lg border border-emerald-200/80">
+                                    <span class="text-[10px] text-slate-500 uppercase font-bold block">Bompenger</span>
+                                    <span class="font-black text-emerald-700">0 kr</span>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-snug">Tilsvarer dagens modell (ca. 125 mill. kr/år), med risiko knyttet til statlig videreføring.</p>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                            <div class="text-sm font-black text-slate-900">Konsept 2: Ingen avtale med staten</div>
+                            <div class="grid grid-cols-2 gap-2 text-xs pt-0.5">
+                                <div class="bg-white px-2.5 py-1.5 rounded-lg border border-slate-200">
+                                    <span class="text-[10px] text-slate-500 uppercase font-bold block">Staten (15 år)</span>
+                                    <span class="font-bold text-slate-500">0 kr</span>
+                                </div>
+                                <div class="bg-white px-2.5 py-1.5 rounded-lg border border-slate-200">
+                                    <span class="text-[10px] text-slate-500 uppercase font-bold block">Bompenger</span>
+                                    <span class="font-bold text-slate-700">0 kr</span>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-snug">Belønningsmidlene faller bort, og busstilbudet må kuttes med ca. 80 mill. kr/år.</p>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                            <div class="text-sm font-black text-slate-900">Konsept 3: Avtale <em>uten</em> bompenger</div>
+                            <div class="grid grid-cols-2 gap-2 text-xs pt-0.5">
+                                <div class="bg-white px-2.5 py-1.5 rounded-lg border border-slate-200">
+                                    <span class="text-[10px] text-slate-500 uppercase font-bold block">Staten (15 år)</span>
+                                    <span class="font-bold text-slate-800">1,9 mrd. kr</span>
+                                </div>
+                                <div class="bg-white px-2.5 py-1.5 rounded-lg border border-slate-200">
+                                    <span class="text-[10px] text-slate-500 uppercase font-bold block">Bompenger</span>
+                                    <span class="font-black text-emerald-700">0 kr</span>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-snug">Usikkerhet fordi staten i 2022 avviste forhandlinger uten at bompenger var utredet.</p>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-rose-50/80 border-2 border-brand-red/70 space-y-1.5">
+                            <div class="text-sm font-black text-brand-red">Konsept 4: Avtale <em>med</em> bompenger (3A)</div>
+                            <div class="grid grid-cols-2 gap-2 text-xs pt-0.5">
+                                <div class="bg-white px-2.5 py-1.5 rounded-lg border border-rose-200">
+                                    <span class="text-[10px] text-slate-500 uppercase font-bold block">Staten (15 år)</span>
+                                    <span class="font-black text-slate-900">3,75 mrd. kr</span>
+                                </div>
+                                <div class="bg-white px-2.5 py-1.5 rounded-lg border border-rose-200">
+                                    <span class="text-[10px] text-slate-500 uppercase font-bold block">Bompenger</span>
+                                    <span class="font-black text-brand-red">7,4 mrd. (+ egenandel)</span>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-700 leading-snug">Eneste konsept med økonomisk rom for større lokale vei- og infrastrukturløft.</p>
+                        </div>
+                    </div>
+
+                    <!-- PC-visning: Skarp tabell -->
+                    <div class="hidden md:block overflow-hidden rounded-xl border border-slate-200">
+                        <table class="w-full text-left border-collapse text-sm">
                             <thead>
-                                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
-                                    <th class="py-3.5 px-4 font-extrabold">Konsept</th>
-                                    <th class="py-3.5 px-4 font-extrabold">Statlig bidrag (15 år)</th>
-                                    <th class="py-3.5 px-4 font-extrabold">Bompenger (15 år)</th>
-                                    <th class="py-3.5 px-4 font-extrabold">Kommentar fra utredningen</th>
+                                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 text-xs uppercase tracking-wider">
+                                    <th class="py-3 px-4 font-extrabold">Konsept</th>
+                                    <th class="py-3 px-4 font-extrabold">Statlig bidrag (15 år)</th>
+                                    <th class="py-3 px-4 font-extrabold">Bompenger (15 år)</th>
+                                    <th class="py-3 px-4 font-extrabold">Kommentar fra utredningen</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-slate-200 bg-white">
                                 <tr class="bg-emerald-50/40">
                                     <td class="py-3.5 px-4 font-bold text-slate-900">Konsept 1: Fortsatt belønningsavtale</td>
-                                    <td class="py-3.5 px-4 font-bold text-emerald-700">1,9 mrd. kr</td>
-                                    <td class="py-3.5 px-4 font-black text-emerald-700">0 kr</td>
+                                    <td class="py-3.5 px-4 font-bold text-emerald-700 whitespace-nowrap">1,9 mrd. kr</td>
+                                    <td class="py-3.5 px-4 font-black text-emerald-700 whitespace-nowrap">0 kr</td>
                                     <td class="py-3.5 px-4 text-slate-600 text-xs">Tilsvarer dagens modell (ca. 125 mill. kr/år), med risiko knyttet til videreføring fra staten.</td>
                                 </tr>
                                 <tr>
                                     <td class="py-3.5 px-4 font-bold text-slate-900">Konsept 2: Ingen avtale med staten</td>
-                                    <td class="py-3.5 px-4 font-bold text-slate-500">0 kr</td>
-                                    <td class="py-3.5 px-4 font-bold text-slate-700">0 kr</td>
+                                    <td class="py-3.5 px-4 font-bold text-slate-500 whitespace-nowrap">0 kr</td>
+                                    <td class="py-3.5 px-4 font-bold text-slate-700 whitespace-nowrap">0 kr</td>
                                     <td class="py-3.5 px-4 text-slate-600 text-xs">Belønningsmidlene faller bort, og busstilbudet må kuttes med ca. 80 mill. kr i året.</td>
                                 </tr>
                                 <tr>
                                     <td class="py-3.5 px-4 font-bold text-slate-900">Konsept 3: Avtale <em>uten</em> bompenger</td>
-                                    <td class="py-3.5 px-4 font-bold text-slate-800">1,9 mrd. kr</td>
-                                    <td class="py-3.5 px-4 font-black text-emerald-700">0 kr</td>
+                                    <td class="py-3.5 px-4 font-bold text-slate-800 whitespace-nowrap">1,9 mrd. kr</td>
+                                    <td class="py-3.5 px-4 font-black text-emerald-700 whitespace-nowrap">0 kr</td>
                                     <td class="py-3.5 px-4 text-slate-600 text-xs">Usikkerhet fordi staten i 2022 avviste forhandlinger uten at bompenger var utredet.</td>
                                 </tr>
                                 <tr class="bg-rose-50/60">
                                     <td class="py-3.5 px-4 font-black text-brand-red">Konsept 4: Avtale <em>med</em> bompenger (3A)</td>
-                                    <td class="py-3.5 px-4 font-bold text-slate-900">3,75 mrd. kr</td>
-                                    <td class="py-3.5 px-4 font-black text-brand-red">7,4 mrd. kr (+ egenandel)</td>
+                                    <td class="py-3.5 px-4 font-bold text-slate-900 whitespace-nowrap">3,75 mrd. kr</td>
+                                    <td class="py-3.5 px-4 font-black text-brand-red whitespace-nowrap">7,4 mrd. kr (+ egenandel)</td>
                                     <td class="py-3.5 px-4 text-slate-700 text-xs">Eneste konsept der utredningen vurderer økonomisk rom for større lokale vei- og infrastrukturløft.</td>
                                 </tr>
                             </tbody>
@@ -443,31 +525,31 @@
                 </div>
 
                 <!-- 3. Bomsnitt og skjermingstiltak i Konsept 4 -->
-                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-                    <h4 class="text-sm font-extrabold text-brand-navy">Bomsnitt og skjermingstiltak lagt til grunn i Konsept 4</h4>
+                <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                    <h4 class="text-sm font-black text-brand-navy">3. Bomsnitt og skjermingsregler i Konsept 4</h4>
                     <p class="text-xs text-slate-600 leading-relaxed">
-                        Beregningene i utredningen er basert på tre bomsnitt ved kommunegrensene: <strong>Drammen–Lier</strong>, <strong>Drammen–Øvre Eiker</strong> og <strong>Øvre Eiker–Kongsberg</strong> (sistnevnte vurdert etter at dagens bom på E134 er nedbetalt).
+                        Tre bomsnitt ved kommunegrensene: <strong>Drammen–Lier</strong>, <strong>Drammen–Øvre Eiker</strong> og <strong>Øvre Eiker–Kongsberg</strong> (sistnevnte vurdert etter at dagens bom på E134 er nedbetalt).
                     </p>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs text-slate-700">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs text-slate-700">
                         <div class="bg-white p-3 rounded-xl border border-slate-200">
-                            <strong class="text-slate-900 block">Timesregel</strong>
+                            <strong class="text-slate-900 block mb-0.5">Timesregel</strong>
                             Kun 1 betaling per time, uansett antall passerte bomsnitt.
                         </div>
                         <div class="bg-white p-3 rounded-xl border border-slate-200">
-                            <strong class="text-slate-900 block">Månedstak: 60 passeringer</strong>
-                            Maks 14 400 kr/år (fossil) eller 10 080 kr/år (elbil) per bil i 3A.
+                            <strong class="text-slate-900 block mb-0.5">Tak: 60 / mnd</strong>
+                            Maks 14 400 kr/år (fossil) eller 10 080 kr/år (elbil) per bil.
                         </div>
                         <div class="bg-white p-3 rounded-xl border border-slate-200">
-                            <strong class="text-slate-900 block">Lovfestet HC-fritak</strong>
-                            Fritak for forflytningshemmede med gyldig parkeringskort.
+                            <strong class="text-slate-900 block mb-0.5">HC-fritak</strong>
+                            Lovfestet fritak med gyldig parkeringskort.
                         </div>
                         <div class="bg-white p-3 rounded-xl border border-slate-200">
-                            <strong class="text-slate-900 block">Vurdert kveldsrabatt</strong>
-                            Utvidet timesregel kl. 17:30–20:30 på hverdager for fritidsaktiviteter.
+                            <strong class="text-slate-900 block mb-0.5">Kveldsrabatt</strong>
+                            Vurdert utvidet timesregel kl. 17:30–20:30 på hverdager.
                         </div>
                     </div>
-                    <p class="text-[11px] text-slate-500 pt-1">
-                        Kilde: <em>«Byutvikling i fellesskap – Møtepresentasjon for Politisk råd i Buskerudbyen»</em> (12. oktober 2026) og <em>veglova § 27</em>.
+                    <p class="text-[11px] text-slate-500">
+                        Kilde: <em>«Byutvikling i fellesskap»</em> (12. oktober 2026) og <em>veglova § 27</em>.
                     </p>
                 </div>
             </div>
@@ -475,225 +557,226 @@
     </section>
 
     <!-- Offentlige nøkkeltall for bompengesystemet -->
-    <section id="nokkeltall" class="py-16 sm:py-20 bg-white border-y border-slate-200 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-5xl mx-auto space-y-10">
-            <div class="text-center max-w-3xl mx-auto space-y-3">
-                <span class="text-xs font-bold text-brand-navy uppercase tracking-widest bg-slate-100 px-3.5 py-1.5 rounded-full border border-slate-200">
-                    Dokumenterte offentlige nøkkeltall
+    <section id="nokkeltall" class="py-12 sm:py-16 bg-white border-y border-slate-200 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="text-[11px] font-extrabold text-brand-red uppercase tracking-widest block">
+                    Dokumenterte nøkkeltall
                 </span>
-                <h2 class="text-2xl sm:text-4xl font-black text-brand-navy tracking-tight">
+                <h2 class="text-2xl sm:text-3xl font-black text-brand-navy tracking-tight">
                     Fakta om bompengedrift og takstgrunnlag
                 </h2>
-                <p class="text-slate-600 text-sm sm:text-base">
-                    Tall hentet direkte fra Vegfinans AS årsregnskap (2021–2024) og offentlig kjøretøystatistikk.
+                <p class="text-slate-600 text-xs sm:text-sm">
+                    Hentet fra Vegfinans AS årsregnskap (2021–2024) og offentlig kjøretøystatistikk.
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-2">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Vegfinans AS (2021–2024)</span>
-                    <div class="text-3xl font-black text-brand-navy">6,66 % &middot; 4,34 %</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 max-w-4xl mx-auto">
+                <div class="bg-slate-50 p-5 sm:p-6 rounded-xl border border-slate-200 border-t-4 border-t-brand-navy space-y-1.5">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Vegfinans AS (2021–2024)</span>
+                    <div class="text-2xl sm:text-3xl font-black text-brand-navy">6,66 % &middot; 4,34 %</div>
                     <div class="text-sm font-bold text-slate-900">Drift/tap og lånerente (2024)</div>
                     <p class="text-xs text-slate-600 leading-relaxed">
-                        I 2024 gikk <strong>6,66 %</strong> av passeringsinntektene i Vegfinans AS til drift og tap på krav. Gjennomsnittlig lånerente økte fra <strong>1,98 %</strong> (2021) til <strong>4,34 %</strong> (2024).
+                        I 2024 gikk <strong>6,66 %</strong> av passeringsinntektene til drift og tap på krav. Gjennomsnittlig lånerente økte fra <strong>1,98 %</strong> (2021) til <strong>4,34 %</strong> (2024).
                     </p>
                 </div>
 
-                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-2">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Kjøretøystatistikk</span>
-                    <div class="text-3xl font-black text-brand-navy">31,78 %</div>
-                    <div class="text-sm font-bold text-slate-900">Elbilandel i Drammen</div>
+                <div class="bg-slate-50 p-5 sm:p-6 rounded-xl border border-slate-200 border-t-4 border-t-brand-red space-y-1.5">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Kjøretøystatistikk</span>
+                    <div class="text-2xl sm:text-3xl font-black text-brand-navy">31,78 % <span class="text-sm font-bold text-slate-500">elbil</span></div>
+                    <div class="text-sm font-bold text-slate-900">68,2 % betaler full takst i Drammen</div>
                     <p class="text-xs text-slate-600 leading-relaxed">
-                        Elbilandelen er <strong>31,78 %</strong> i Drammen og <strong>84–91 %</strong> blant nybiler i pendlerkommunene rundt. I Konsept 4 (3A) har elbil 30 % lavere takst enn fossilbil (14 kr vs. 20 kr).
+                        Elbilandelen er <strong>31,78 %</strong> i Drammen (og <strong>84–91 %</strong> blant nybiler i pendlerkommunene rundt). I 3A har elbil 30 % lavere takst enn fossilbil (14 kr vs. 20 kr).
                     </p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Tidsplan og formell prosess: Veien frem til bompenger -->
-    <section id="tidsplan" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-        <div class="space-y-10">
-            <div class="text-center max-w-3xl mx-auto space-y-3">
-                <span class="text-xs font-bold text-brand-navy uppercase tracking-widest bg-slate-200/70 px-3.5 py-1.5 rounded-full">
-                    Offisiell fremdriftsplan &middot; Buskerudbyen (12. oktober 2026)
+    <!-- Tidsplan og formell prosess: Avis-tidslinje -->
+    <section id="tidsplan" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+        <div class="space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="text-[11px] font-extrabold text-brand-red uppercase tracking-widest block">
+                    Offisiell fremdriftsplan &middot; Buskerudbyen
                 </span>
-                <h2 class="text-2xl sm:text-4xl font-black text-brand-navy tracking-tight">
+                <h2 class="text-2xl sm:text-3xl font-black text-brand-navy tracking-tight">
                     Veien frem til bompenger – og alle 5 stopp-punktene
                 </h2>
-                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-                    Basert på fremdriftsplanen i <em>«Byutvikling i fellesskap»</em> (12. oktober 2026) må saken gjennom flere formelle vedtak før bompenger eventuelt kan innføres. Innkreving kan i praksis <strong>tidligst starte i 2030–2031</strong>.
+                <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                    Saken må gjennom fem formelle politiske vedtak før innkreving eventuelt kan starte – <strong>tidligst i 2030–2031</strong>.
                 </p>
             </div>
 
-            <!-- Del 1: Fasen frem til konseptvalg (2025–2028) -->
-            <div class="space-y-4">
-                <h3 class="text-base sm:text-lg font-black text-brand-navy">Del 1: Fasen frem til konseptvalg (2025–2028)</h3>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2">
-                        <span class="text-xs font-black text-slate-500 block">MARS–OKTOBER 2025</span>
-                        <div class="text-sm font-bold text-slate-900">Behovsanalyse &amp; utredningsprogram</div>
-                        <p class="text-xs text-slate-600 leading-relaxed">
-                            Behovsanalysen ble ferdig i mars 2025. Utredningsprogrammet ble behandlet lokalpolitisk i august–oktober 2025 (vedtak i Drammen kommunestyre 23. september 2025).
+            <!-- Del 1: Vertikal tidslinje på mobil, 4 kolonner på PC -->
+            <div class="space-y-3">
+                <h3 class="text-sm sm:text-base font-black uppercase tracking-wide text-brand-navy">Del 1: Frem til konseptvalg (2025–2028)</h3>
+                <div class="relative border-l-2 border-slate-300 pl-5 space-y-3.5 lg:border-l-0 lg:pl-0 lg:space-y-0 lg:grid lg:grid-cols-4 lg:gap-4">
+                    <div class="relative bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-1">
+                        <span class="lg:hidden absolute -left-[27px] top-4 w-3 h-3 rounded-full bg-slate-400 ring-4 ring-slate-50"></span>
+                        <span class="text-[11px] font-black text-slate-500 block">MARS–OKT 2025</span>
+                        <div class="text-sm font-bold text-slate-900">Behovsanalyse &amp; utredning</div>
+                        <p class="text-xs text-slate-600 leading-snug">
+                            Drammen kommunestyre vedtok utredningsprogrammet <strong>23. september 2025</strong>.
                         </p>
                     </div>
 
-                    <div class="bg-white p-5 rounded-2xl border border-emerald-200 shadow-sm space-y-2">
-                        <span class="text-xs font-black text-emerald-700 block">HØST 2025 – OKTOBER 2026</span>
-                        <div class="text-sm font-bold text-slate-900">Utredninger &amp; 4-års belønningsavtale</div>
-                        <p class="text-xs text-slate-600 leading-relaxed">
-                            Faglige utredninger gjennomført. I juli 2026 ble ny 4-årig belønningsavtale (499,6 mill. kr for 2026–2029, uten bom) inngått. Utredningen ble lagt frem 12. oktober 2026.
+                    <div class="relative bg-white p-4 rounded-xl border border-emerald-200 shadow-sm space-y-1">
+                        <span class="lg:hidden absolute -left-[27px] top-4 w-3 h-3 rounded-full bg-emerald-500 ring-4 ring-slate-50"></span>
+                        <span class="text-[11px] font-black text-emerald-700 block">JULI–OKT 2026</span>
+                        <div class="text-sm font-bold text-slate-900">4-årsavtale &amp; fremleggelse</div>
+                        <p class="text-xs text-slate-600 leading-snug">
+                            Ny belønningsavtale (499,6 mill. kr, uten bom) inngått juli 2026. Utredningen lagt frem <strong>12. oktober 2026</strong>.
                         </p>
                     </div>
 
-                    <div class="bg-white p-5 rounded-2xl border-2 border-amber-400 shadow-sm space-y-2">
+                    <div class="relative bg-white p-4 rounded-xl border-2 border-amber-400 shadow-sm space-y-1">
+                        <span class="lg:hidden absolute -left-[27px] top-4 w-3 h-3 rounded-full bg-amber-500 ring-4 ring-slate-50"></span>
                         <div class="flex items-center justify-between gap-2 flex-wrap">
-                            <span class="text-xs font-black text-amber-800">NYÅRET / VÅREN 2027</span>
-                            <span class="text-[10px] font-black px-2 py-0.5 rounded bg-rose-100 text-brand-red border border-rose-200">🛑 Stopp-punkt 1</span>
+                            <span class="text-[11px] font-black text-amber-800">VÅREN 2027</span>
+                            <span class="text-[10px] font-black px-2 py-0.5 rounded bg-rose-100 text-brand-red border border-rose-200 whitespace-nowrap">Stopp-punkt 1</span>
                         </div>
-                        <div class="text-sm font-bold text-slate-900">Beslutning om høring &amp; medvirkning</div>
-                        <p class="text-xs text-slate-600 leading-relaxed">
-                            Uttrykkelig markert som <em>«mulig stopp-punkt»</em> i fremdriftsplanen. Politikerne avgjør om de fire konseptene skal sendes på høring og medvirkning vinteren/våren 2027.
+                        <div class="text-sm font-bold text-slate-900">Høring &amp; medvirkning</div>
+                        <p class="text-xs text-slate-600 leading-snug">
+                            Politikerne avgjør om konseptene skal sendes på offentlig høring vinteren/våren 2027.
                         </p>
                     </div>
 
-                    <div class="bg-white p-5 rounded-2xl border-2 border-brand-red shadow-sm space-y-2">
+                    <div class="relative bg-white p-4 rounded-xl border-2 border-brand-red shadow-sm space-y-1">
+                        <span class="lg:hidden absolute -left-[27px] top-4 w-3 h-3 rounded-full bg-brand-red ring-4 ring-slate-50"></span>
                         <div class="flex items-center justify-between gap-2 flex-wrap">
-                            <span class="text-xs font-black text-brand-red">HØST 2027 &rarr; TIDLIG 2028</span>
-                            <span class="text-[10px] font-black px-2 py-0.5 rounded bg-rose-100 text-brand-red border border-rose-200">🛑 Stopp-punkt 2</span>
+                            <span class="text-[11px] font-black text-brand-red">HØST 2027 &rarr; 2028</span>
+                            <span class="text-[10px] font-black px-2 py-0.5 rounded bg-rose-100 text-brand-red border border-rose-200 whitespace-nowrap">Stopp-punkt 2</span>
                         </div>
-                        <div class="text-sm font-bold text-slate-900">Valg 2027 &amp; lokalpolitisk konseptvalg</div>
-                        <p class="text-xs text-slate-600 leading-relaxed">
-                            De nye kommunestyrene og fylkestinget (valgt høsten 2027) fatter endelig <strong>konseptvalg tidlig i 2028</strong>. Velges noe annet enn Konsept 4, stopper bompengeprosessen her.
+                        <div class="text-sm font-bold text-slate-900">Valg &amp; konseptvalg</div>
+                        <p class="text-xs text-slate-600 leading-snug">
+                            Nye kommunestyrer vedtar <strong>konseptvalg tidlig i 2028</strong>. Velges noe annet enn Konsept 4, stopper prosessen her.
                         </p>
                     </div>
                 </div>
             </div>
 
             <!-- Del 2: Videre prosess dersom Konsept 4 velges tidlig i 2028 -->
-            <div class="space-y-4">
-                <h3 class="text-base sm:text-lg font-black text-brand-navy">Del 2: Dersom Konsept 4 (med bompenger) vedtas tidlig i 2028</h3>
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-                    <!-- Spor A: Faglig arbeid -->
-                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-                        <span class="text-[11px] font-black uppercase tracking-wider text-brand-navy block">Spor A &middot; Faglig arbeid</span>
-                        <h4 class="text-base font-bold text-slate-900">Utredning og forhandlinger (2–3 år+)</h4>
-                        <ul class="space-y-2 text-xs text-slate-600 leading-relaxed list-disc list-inside">
-                            <li><strong>Mulighetsstudie:</strong> Avklarer forutsetninger og grunnlag for formell bompengeutredning.</li>
-                            <li><strong>Bompengeutredning (2–3 år):</strong> Detaljert bypakke og bompengeopplegg.</li>
-                            <li><strong>Tiltaksportefølje:</strong> Konkrete prosjekter og tiltak utarbeides først etter et eventuelt vedtak om Konsept 4.</li>
-                            <li><strong>Forhandlinger med staten (1–1,5 år):</strong> Forhandlinger om selve byvekstavtalen.</li>
+            <div class="space-y-3">
+                <h3 class="text-sm sm:text-base font-black uppercase tracking-wide text-brand-navy">Del 2: Dersom Konsept 4 vedtas i 2028 (2–3 år+)</h3>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                        <span class="text-[10px] font-black uppercase tracking-wider text-brand-navy block">Spor A &middot; Faglig arbeid</span>
+                        <h4 class="text-sm font-bold text-slate-900">Utredning &amp; forhandlinger</h4>
+                        <ul class="space-y-1.5 text-xs text-slate-600 leading-snug list-disc list-inside">
+                            <li><strong>Mulighetsstudie</strong> og <strong>bompengeutredning (2–3 år)</strong>.</li>
+                            <li><strong>Tiltaksportefølje:</strong> Konkrete prosjekter lages først etter 2028-vedtak.</li>
+                            <li><strong>Statsforhandlinger (1–1,5 år)</strong> om byvekstavtalen.</li>
                         </ul>
                     </div>
 
-                    <!-- Spor B: Lokalpolitisk behandling -->
-                    <div class="bg-white p-6 rounded-2xl border-2 border-rose-200 shadow-sm space-y-3">
-                        <span class="text-[11px] font-black uppercase tracking-wider text-brand-red block">Spor B &middot; Lokalpolitisk behandling</span>
-                        <h4 class="text-base font-bold text-slate-900">To nye lokale vedtak kreves</h4>
-                        <div class="space-y-2.5 text-xs text-slate-700 leading-relaxed">
-                            <div class="p-3 rounded-xl bg-rose-50/70 border border-rose-200 space-y-1">
-                                <span class="font-black text-brand-red block">🛑 Stopp-punkt 3: Prinsippvedtak</span>
-                                <p>Berørte kommunestyrer og fylkestinget må fatte eget lokalpolitisk prinsippvedtak om bompengeopplegget.</p>
+                    <div class="bg-white p-5 rounded-xl border-2 border-rose-200 shadow-sm space-y-2.5">
+                        <span class="text-[10px] font-black uppercase tracking-wider text-brand-red block">Spor B &middot; Lokale vedtak</span>
+                        <div class="space-y-2 text-xs text-slate-700 leading-snug">
+                            <div class="p-2.5 rounded-lg bg-rose-50/80 border border-rose-200">
+                                <span class="font-black text-brand-red block">Stopp-punkt 3: Prinsippvedtak</span>
+                                Kommunestyrer og fylkesting må fatte eget prinsippvedtak om bompengeopplegget.
                             </div>
-                            <div class="p-3 rounded-xl bg-rose-50/70 border border-rose-200 space-y-1">
-                                <span class="font-black text-brand-red block">🛑 Stopp-punkt 4: Endelig lokal godkjenning</span>
-                                <p>Kommunestyrene og fylkestinget må behandle og formelt vedta den ferdigforhandlede avtalen og bypakken.</p>
+                            <div class="p-2.5 rounded-lg bg-rose-50/80 border border-rose-200">
+                                <span class="font-black text-brand-red block">Stopp-punkt 4: Endelig godkjenning</span>
+                                Kommunestyrer og fylkesting må formelt vedta den ferdigforhandlede pakken.
                             </div>
                         </div>
                     </div>
 
-                    <!-- Spor C: Nasjonal behandling & fysisk etablering -->
-                    <div class="bg-white p-6 rounded-2xl border-2 border-brand-navy/30 shadow-sm space-y-3">
-                        <span class="text-[11px] font-black uppercase tracking-wider text-brand-navy block">Spor C &middot; Nasjonal behandling &amp; oppsett</span>
-                        <h4 class="text-base font-bold text-slate-900">Stortinget, regjeringen og bygging</h4>
-                        <div class="space-y-2.5 text-xs text-slate-700 leading-relaxed">
-                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                                <span class="font-black text-brand-red block">🛑 Stopp-punkt 5: Stortinget &amp; regjeringen</span>
-                                <p>Bompengepakken må legges frem som egen proposisjon og formelt vedtas i <strong>Stortinget</strong> (jf. <em>veglova § 27</em>). Byvekstavtalen må godkjennes av <strong>Samferdselsdepartementet og regjeringen</strong>.</p>
-                            </div>
-                            <p class="text-slate-600 pt-1">
-                                <strong>Fysisk etablering:</strong> Prosjektering og oppsett av bomsnitt, tekniske installasjoner og AutoPASS-tilkobling.
-                            </p>
+                    <div class="bg-white p-5 rounded-xl border border-slate-300 shadow-sm space-y-2.5">
+                        <span class="text-[10px] font-black uppercase tracking-wider text-brand-navy block">Spor C &middot; Nasjonal behandling</span>
+                        <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-snug">
+                            <span class="font-black text-brand-red block">Stopp-punkt 5: Stortinget &amp; regjeringen</span>
+                            Bompengepakken må vedtas i <strong>Stortinget</strong> (<em>veglova § 27</em>) og avtalen godkjennes av regjeringen.
                         </div>
+                        <p class="text-xs text-slate-600 leading-snug">
+                            <strong>Oppsett:</strong> Fysisk etablering av bomsnitt og AutoPASS-tilkobling.
+                        </p>
                     </div>
                 </div>
             </div>
 
-            <!-- Del 3: Oppsummert tidshorisont -->
-            <div class="p-6 rounded-2xl bg-slate-900 text-white border border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-                <div class="space-y-1.5">
-                    <span class="text-[11px] font-black uppercase tracking-widest text-rose-400">Oppsummert tidshorisont</span>
-                    <div class="text-lg sm:text-xl font-black">Tidligst oppstart 2030–2031 &rarr; 15-årsavtale til 2045–2046</div>
-                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl">
-                        Fordi konseptvalget først tas tidlig i 2028 og bompengeprosessen tar minst 2–3 år (inkludert 1–1,5 år forhandlinger, lokal godkjenning og stortingsvedtak), kan bompenger i praksis tidligst starte i <strong>2030–2031</strong>. Med 15 års innkrevingsperiode varer ordningen da frem til <strong>2045–2046</strong>.
+            <!-- Oppsummert tidshorisont -->
+            <div class="p-5 rounded-xl bg-slate-900 text-white border border-slate-800 border-l-4 border-l-brand-red flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <span class="text-[10px] font-black uppercase tracking-widest text-rose-400">Oppsummert tidshorisont</span>
+                    <div class="text-base sm:text-lg font-black">Tidligst start 2030–2031 &rarr; 15-årsavtale til 2045–2046</div>
+                    <p class="text-xs text-slate-300 leading-relaxed max-w-2xl">
+                        Med konseptvalg tidlig i 2028 og 2–3 års utredning, forhandlinger og stortingsvedtak kan bompenger tidligst starte i <strong>2030–2031</strong> og varer i 15 år frem til <strong>2045–2046</strong>.
                     </p>
                 </div>
-                <div class="px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 shrink-0 text-center">
-                    <span class="text-2xl font-black text-rose-400 block">5</span>
-                    formelle stopp-punkter<br>før oppstart
+                <div class="px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 shrink-0 flex sm:flex-col items-center gap-2 sm:gap-0 text-center">
+                    <span class="text-2xl font-black text-rose-400">5</span>
+                    <span class="leading-tight">formelle stopp-punkter</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Åpenhet, støtte fra Partiet Sentrum & Offentlige kilder -->
-    <section id="kilder" class="py-14 bg-slate-100 border-t border-slate-200 px-4 sm:px-6 lg:px-8 text-xs text-slate-600">
-        <div class="max-w-5xl mx-auto space-y-8">
+    <!-- Åpenhet, støtte fra Partiet Sentrum & Sammenleggbare kilder -->
+    <section id="kilder" class="py-12 bg-slate-100 border-t border-slate-200 px-4 sm:px-6 lg:px-8 text-xs text-slate-600">
+        <div class="max-w-5xl mx-auto space-y-5">
             <!-- Avsender- og faktasjekkboks -->
-            <div class="bg-white p-6 sm:p-8 rounded-2xl border border-emerald-200 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-                <div class="flex items-start gap-3.5">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-black text-base shrink-0">
-                        ✓
-                    </div>
-                    <div class="space-y-1.5 text-slate-700 leading-relaxed">
-                        <h3 class="font-extrabold text-sm sm:text-base text-brand-navy">Om denne siden – støttet av Partiet Sentrum Drammen</h3>
+            <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-3.5">
+                    <img src="images/partiet-sentrum-logo.png" alt="Partiet Sentrum Drammen" width="557" height="176" loading="lazy" class="h-8 sm:h-9 w-auto self-start sm:self-center shrink-0">
+                    <div class="space-y-1 text-slate-700 leading-relaxed sm:border-l sm:border-slate-200 sm:pl-4">
+                        <h3 class="font-extrabold text-sm sm:text-base text-brand-navy">Om siden – støttet av Partiet Sentrum Drammen</h3>
                         <p class="text-xs sm:text-sm">
-                            Denne siden er støttet av og laget med hjelp fra <strong>Partiet Sentrum Drammen</strong>. Hensikten er å gi korrekt, etterprøvbar og faktabasert informasjon om bompenger i Drammen. Dersom du oppdager tall eller opplysninger som ikke er korrekte, er det bare å ta kontakt – så sjekker vi kildene og korrigerer umiddelbart.
+                            Laget for å gi etterprøvbare fakta om bompenger i Drammen. Oppdager du feil eller unøyaktigheter, ta kontakt – så sjekker vi kildene og retter umiddelbart.
                         </p>
                     </div>
                 </div>
-                <div class="flex flex-wrap gap-2.5 shrink-0">
-                    <a href="partiet-sentrum.html" class="px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-all">
+                <div class="flex flex-wrap gap-2 shrink-0">
+                    <a href="partiet-sentrum.html" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-all">
                         Partiet Sentrums standpunkt &rarr;
                     </a>
-                    <button id="copy-link-btn" type="button" class="px-4 py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold text-xs transition-all">
+                    <button id="copy-link-btn" type="button" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold text-xs transition-all">
                         <span id="copy-text">Kopier lenke</span>
                     </button>
                 </div>
             </div>
 
-            <!-- Offentlige kilder -->
-            <div class="space-y-2.5">
-                <h4 class="font-bold uppercase tracking-wider text-slate-700">Offentlige kilder og dokumentasjon:</h4>
-                <ul class="list-disc list-inside space-y-1.5 text-slate-600 leading-relaxed">
-                    <li>Buskerudbyen: <em>«Byutvikling i fellesskap – Møtepresentasjon for Politisk råd i Buskerudbyen»</em> (12. oktober 2026) – 15-årsramme for Konsept 1–4 (Konsept 4: 7,4 mrd. kr i bompenger / 66,4 % + 3,75 mrd. kr fra staten / 33,6 % = 11,15 mrd. kr, hovedregel om inntil 20 % lokal egenandel), takstalternativ 1A (5,60/8 kr, −2,8 %), 2A (10/14,50 kr, −4,8 %) og 3A (14/20 kr, −6,6 %), timesregel, månedstak på 60 passeringer og bomsnitt på kommunegrensene.</li>
-                    <li><em>Veglova § 27</em>: Lovregulering av bruk av bompenger (kan ikke benyttes til ordinær drift og vedlikehold av veier).</li>
-                    <li>Drammen kommunestyre: Vedtak 23. september 2025 om utredning av bompenger, samt kommunedirektørens tidsplan for endelig beslutning i 2028.</li>
-                    <li>Samferdselsdepartementet (juli 2026): Statlig belønningsavtale for Buskerudbyen 2026–2029 (499,6 millioner kroner uten bom).</li>
-                    <li>Vegfinans AS: Offisielle årsregnskap 2021–2024 (6,66 % driftskostnader og tap på krav i 2024; gjennomsnittlig lånerente økt fra 1,98 % i 2021 til 4,34 % i 2024) samt elbilstatistikk (31,78 % i Drammen; 84–91 % av nybiler i pendlerkommunene rundt).</li>
-                    <li>Arbeiderpartiet i Drammen: Offentlig omtalt forslag om månedstak på maks 300 kr per bil (3 600 kr/år) i bompenger.</li>
-                </ul>
+            <!-- Sammenleggbar kildeliste + Dypdykk-knapp -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-start">
+                <details class="md:col-span-8 bg-white rounded-xl border border-slate-200 shadow-sm">
+                    <summary class="px-5 py-3.5 font-extrabold text-xs sm:text-sm text-brand-navy cursor-pointer flex items-center justify-between gap-2 select-none hover:text-brand-red transition-colors">
+                        <span>Offentlige kilder og dokumentasjon (6 kilder)</span>
+                        <span class="details-chevron text-slate-500 transition-transform duration-200 text-sm">&#9662;</span>
+                    </summary>
+                    <ul class="px-5 pb-5 pt-2 border-t border-slate-200/80 list-disc list-inside space-y-2 text-slate-600 leading-relaxed">
+                        <li><strong>Buskerudbyen (12. oktober 2026):</strong> <em>«Byutvikling i fellesskap – Møtepresentasjon for Politisk råd»</em> – 15-årsramme for Konsept 1–4 (7,4 mrd. bompenger / 66,4 % + 3,75 mrd. stat / 33,6 % = 11,15 mrd., inntil 20 % egenandel), takstalternativ 1A (5,60/8 kr, −2,8 %), 2A (10/14,50 kr, −4,8 %) og 3A (14/20 kr, −6,6 %), timesregel, 60-passeringstak og kommunegrense-bomsnitt.</li>
+                        <li><strong>Veglova § 27:</strong> Lovregulering av bompenger (kan ikke brukes til ordinær drift og vedlikehold av veier).</li>
+                        <li><strong>Drammen kommunestyre (23. september 2025):</strong> Vedtak om utredning av bompenger og tidsplan for konseptvalg i 2028.</li>
+                        <li><strong>Samferdselsdepartementet (juli 2026):</strong> 4-årig statlig belønningsavtale for Buskerudbyen 2026–2029 (499,6 mill. kr uten bom).</li>
+                        <li><strong>Vegfinans AS (2021–2024):</strong> Årsregnskap (6,66 % drift og tap på krav i 2024; lånerente fra 1,98 % i 2021 til 4,34 % i 2024) samt elbilstatistikk (31,78 % i Drammen; 84–91 % nybiler i pendlerkommunene).</li>
+                        <li><strong>Arbeiderpartiet i Drammen:</strong> Offentlig omtalt forslag om maks 300 kr/mnd per bil (3 600 kr/år) i bompenger.</li>
+                    </ul>
+                </details>
+
+                <a href="dypdykk.html" class="md:col-span-4 flex items-center justify-between gap-2 px-5 py-3.5 rounded-xl bg-brand-navy hover:bg-slate-800 text-white font-extrabold text-xs sm:text-sm shadow-sm transition-all">
+                    <span>Dypdykk: Tall, lovverk &amp; kilder</span>
+                    <span>&rarr;</span>
+                </a>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="bg-brand-navy text-slate-400 py-10 px-4 sm:px-6 lg:px-8 border-t border-slate-800 text-xs">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
-            <div class="space-y-1 text-center md:text-left">
-                <span class="text-lg font-black text-white tracking-tight uppercase">Drammen <span class="text-brand-red">Uten Bom</span></span>
-                <p class="text-slate-400">Faktaside støttet av Partiet Sentrum Drammen. Oppdager du feil, ta gjerne kontakt så vi kan sjekke og korrigere.</p>
-            </div>
-            <div class="flex flex-wrap justify-center gap-6 text-slate-300">
+    <footer class="bg-brand-navy text-slate-400 py-8 px-4 sm:px-6 lg:px-8 border-t border-slate-800 text-xs">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <span class="text-base font-black text-white tracking-tight uppercase">Drammen <span class="text-brand-red">Uten Bom</span></span>
+            <div class="flex flex-wrap justify-center gap-5 text-slate-300 font-medium">
                 <a href="#kalkulator" class="hover:text-white">Kalkulator</a>
-                <a href="#faktaboks" class="hover:text-white">15-årsregnskapet</a>
-                <a href="#nokkeltall" class="hover:text-white">Offentlige tall</a>
+                <a href="#faktaboks" class="hover:text-white">15-årsregnskap</a>
+                <a href="#nokkeltall" class="hover:text-white">Nøkkeltall</a>
                 <a href="#tidsplan" class="hover:text-white">Tidsplan</a>
-                <a href="#kilder" class="hover:text-white">Kilder</a>
+                <a href="dypdykk.html" class="hover:text-white font-bold text-white">Dypdykk &amp; kilder</a>
                 <a href="partiet-sentrum.html" class="hover:text-white">Partiet Sentrum</a>
             </div>
         </div>
-        <div class="max-w-7xl mx-auto text-center mt-8 pt-6 border-t border-slate-800 text-slate-500">
+        <div class="max-w-5xl mx-auto text-center mt-6 pt-5 border-t border-slate-800 text-slate-500">
             &copy; 2026–2027 Drammen Uten Bom &middot; Støttet av Partiet Sentrum Drammen.
         </div>
     </footer>
@@ -770,9 +853,9 @@
                 : 'Beregnet bomutgift for 1 år (12 mnd):';
 
             if (activeModel === '3A') {
-                modelBadgeEl.textContent = 'Konsept 4 · Alternativ 3A';
-                modelBadgeEl.className = 'text-[11px] uppercase tracking-widest text-rose-400 font-extrabold';
-                rateBadgeEl.textContent = `${ref3A.rate} kr / passering`;
+                modelBadgeEl.textContent = 'Konsept 4 · 3A';
+                modelBadgeEl.className = 'text-[11px] uppercase tracking-wider text-rose-400 font-extrabold';
+                rateBadgeEl.textContent = `${ref3A.rate} kr/pass`;
 
                 costMonthEl.textContent = `${ref3A.monthlyCost.toLocaleString('no-NO')} kr / mnd`;
                 costMonthEl.className = 'text-2xl sm:text-3xl font-black text-rose-400';
@@ -816,9 +899,9 @@
 
             } else if (activeModel === 'AP300') {
                 const ap = calcWithCap(apRatePerPassage);
-                modelBadgeEl.textContent = 'Arbeiderpartiets forslag · 5 kr / pass';
-                modelBadgeEl.className = 'text-[11px] uppercase tracking-widest text-amber-400 font-extrabold';
-                rateBadgeEl.textContent = '5 kr / pass (maks 300/mnd)';
+                modelBadgeEl.textContent = 'Ap · Maks 300 kr';
+                modelBadgeEl.className = 'text-[11px] uppercase tracking-wider text-amber-400 font-extrabold';
+                rateBadgeEl.textContent = '5 kr/pass';
 
                 costMonthEl.textContent = `${ap.monthlyCost.toLocaleString('no-NO')} kr / mnd`;
                 costMonthEl.className = 'text-2xl sm:text-3xl font-black text-amber-400';
@@ -861,9 +944,9 @@
                 }
 
             } else {
-                modelBadgeEl.textContent = 'Nei til bompenger · Belønningsavtale';
-                modelBadgeEl.className = 'text-[11px] uppercase tracking-widest text-emerald-400 font-extrabold';
-                rateBadgeEl.textContent = '0 kr / passering';
+                modelBadgeEl.textContent = 'Nei til bom';
+                modelBadgeEl.className = 'text-[11px] uppercase tracking-wider text-emerald-400 font-extrabold';
+                rateBadgeEl.textContent = '0 kr/pass';
 
                 costMonthEl.textContent = '0 kr / mnd';
                 costMonthEl.className = 'text-2xl sm:text-3xl font-black text-emerald-400';
